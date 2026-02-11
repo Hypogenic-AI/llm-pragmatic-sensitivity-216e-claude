@@ -1,0 +1,40 @@
+idea:
+  title: 'Evaluating LLMs'' Pragmatic Sensitivity: The Case of (In)Felicity'
+  domain: nlp
+  hypothesis: 'Large language models'' ability to function as competent pragmatic
+    speakers can be evaluated by examining whether they recognize felicity conditions
+    in conversational contexts and how they respond to infelicitous utterances.
+
+    '
+  background:
+    description: 'Felicity conditions, introduced by philosopher of language J.L.
+      Austin, identify the contextual and social requirements that must be satisfied
+      for a speech act to be successfully performed or a sentence to carry out its
+      full communicative force. When these conditions are met, an utterance is considered
+      "felicitous". As such conditions are often deeply embedded in particular contexts
+      and relationships between interlocutors and require a sophisticated understanding
+      of social-linguistic conventions, we are interested in LLMs'' function as competent
+      pragmatic speakers by examining how they interact with felicity conditions (which
+      is a theory developed based on human communication):
+
+      Recognition: Given a particular conversational context, do LLMs recognise the
+      conditions that render an utterance felicitous or infelicitous?
+
+      Behavioural response: How do LLMs typically respond to infelicitous utterances
+      (which can take on various forms)? Do they ignore the violation, adapt the context
+      to accommodate the utterance, or explicitly flag the infelicity?
+
+      '
+  metadata:
+    tags:
+    - llm
+    - pragmatics
+    - felicity
+    - speech acts
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/4z6TFonywmizh4SUILM4
+    idea_id: evaluating_llms__pragmatic_sen_20260211_184046_25a29e73
+    created_at: '2026-02-11T18:40:46.930073'
+    status: submitted
+    github_repo_name: llm-pragmatic-sensitivity-216e-claude
+    github_repo_url: https://github.com/Hypogenic-AI/llm-pragmatic-sensitivity-216e-claude
