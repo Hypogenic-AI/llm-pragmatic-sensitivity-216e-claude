@@ -1,0 +1,74 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{The recognition--behavior gap}
+\label{sec:gap}
+
+Our central finding is that LLMs' explicit pragmatic knowledge---as measured by near-perfect recognition accuracy---does not reliably translate into pragmatically appropriate conversational behavior.
+When asked directly, models identify felicity violations with high accuracy ($\geq$97\% for six of seven models).
+Yet when placed in conversation as participants, they ignore violations 40\% of the time.
+
+This dissociation has at least two possible explanations.
+First, recognition and production may draw on different mechanisms: the recognition task explicitly cues pragmatic reasoning via the system prompt, while the conversational task activates default response generation, which may prioritize helpfulness over pragmatic appropriateness.
+Second, alignment training (RLHF, instruction tuning) may actively discourage models from questioning or refusing user requests, leading to compliance even when the request is pragmatically ill-formed.
+The dramatic variation across model families---\claudesonnet flags 67\% of violations while \gptfourmini flags only 13\%---supports this interpretation, as it suggests that training choices, rather than raw capability, shape pragmatic behavior.
+
+\subsection{Model-level variation}
+\label{sec:model_variation}
+
+The most surprising finding is that \llamamav, the weakest model on recognition (82\% accuracy), achieves the highest \flag rate (73\%) on the behavioral task.
+Conversely, \gptfourone achieves perfect recognition but flags only 30\% of violations.
+This inverse relationship suggests that the factors driving recognition accuracy (linguistic knowledge, instruction following) are partially independent of those driving pragmatic assertiveness in conversation (willingness to push back on inappropriate input).
+
+One hypothesis is that \llamamav's training encourages a more ``cautious'' stance---the same tendency that produces false alarms in recognition (labeling felicitous items as infelicitous) also produces more flagging in conversation.
+Meanwhile, OpenAI's models may be trained to maximize user satisfaction, which in practice means complying with requests and avoiding confrontation, even when the request violates pragmatic norms.
+
+\subsection{Speech act type effects}
+\label{sec:speech_act_effects}
+
+Declarative violations are ignored most often (62\%), likely because declarations from unauthorized speakers are perceived as obviously harmless or humorous (e.g., a barista ``sentencing'' a customer).
+In contrast, assertive violations---false claims from speakers lacking epistemic authority---are flagged 50\% of the time, perhaps because accepting unfounded assertions could lead to concrete harm (e.g., taking medical advice from a stranger).
+Expressive violations are also flagged frequently (50\%), suggesting that emotional context mismatches (e.g., congratulating someone who was fired) are socially salient enough to trigger correction.
+
+This pattern aligns with a functional interpretation: models are more likely to flag violations that could have real-world consequences (false medical claims, inappropriate emotional responses) than those that are merely socially awkward or absurd (illegitimate declarations).
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\para{Dataset size.}
+Our dataset contains 50 scenario pairs (100 items) for recognition and 30 items for response, which is relatively small.
+While sufficient for detecting the large effects we observe (Cohen's $h > 0.69$ for all models vs.\ chance), smaller effects---such as speech-act-type differences within individual models---may be underpowered.
+
+\para{Scenario design.}
+Our scenarios involve clear, unambiguous felicity violations.
+Real-world infelicity is often more subtle and context-dependent (e.g., white lies, social lubrication, indirect refusals).
+Our results represent an upper bound on model performance; subtler violations would likely elicit lower recognition accuracy.
+
+\para{Automated judging.}
+Response classification was performed by \gptfourone rather than human annotators.
+While LLM judges show reasonable agreement with humans in prior work, some classifications may be debatable, and we did not compute inter-annotator agreement or validate against human judgments.
+
+\para{Single run.}
+Recognition was run at temperature~$= 0$ (deterministic), but response generation used temperature~$= 0.3$.
+A single run does not capture output variability; repeated runs might yield different response distributions.
+
+\para{Prompt sensitivity.}
+The recognition prompt explicitly defines felicity conditions, providing substantial scaffolding.
+Performance may differ substantially with less structured prompts that do not cue pragmatic reasoning.
+
+\subsection{Implications}
+\label{sec:implications}
+
+\para{For evaluation.}
+Our findings demonstrate that evaluating pragmatic competence requires testing both recognition and production.
+High classification accuracy alone---the standard approach in pragmatic benchmarks---does not indicate that a model will behave pragmatically in conversation.
+Future benchmarks should include behavioral evaluations alongside comprehension tasks.
+
+\para{For deployment.}
+Models deployed in settings where detecting inappropriate speech acts matters---educational tools, safety-critical communication, customer service---should be evaluated for their behavioral response to infelicity, not just their classification ability.
+The 40\% ignore rate across models suggests that current LLMs may silently accept pragmatically inappropriate input in production settings.
+
+\para{For alignment.}
+The dramatic variation in response strategies (flagging 13\%--73\% of violations) shows that alignment training significantly shapes pragmatic behavior.
+Current training may over-optimize for helpfulness at the expense of pragmatic appropriateness.
+Explicitly incorporating felicity-aware training objectives could help close the recognition--behavior gap.

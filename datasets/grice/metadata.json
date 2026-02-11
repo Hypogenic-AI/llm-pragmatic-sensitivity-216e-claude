@@ -1,0 +1,23 @@
+{
+  "name": "GRICE (Grammar-based Dataset for Recovering Implicature and Conversational rEasoning)",
+  "authors": "Zheng, Qiu, Fan, Zhu, and Zhu (2021)",
+  "description": "Dataset for evaluating conversational implicature understanding through grammar-based reasoning",
+  "paper": {
+    "title": "GRICE: A Grammar-based Dataset for Recovering Implicature and Conversational rEasoning",
+    "venue": "Findings of ACL 2021",
+    "acl_id": "2021.findings-acl.182",
+    "doi": "10.18653/v1/2021.findings-acl.182",
+    "semantic_scholar_id": "e764dee4e50db01d77976e8f313fc092fc0eba85"
+  },
+  "status": "not_found",
+  "source": "searched GitHub and HuggingFace",
+  "search_notes": [
+    "Original project page zilongzheng.github.io/Grice/ is defunct (404)",
+    "GitHub repos zilongzheng/Grice and zilongzheng/zilongzheng.github.io are empty",
+    "nyu-mll/nope GitHub repo is also empty (NOPE data found on HuggingFace instead)",
+    "HuggingFace tasksource/grice exists but is empty (no data files)",
+    "GitHub API search for GRICE implicature returned 0 results",
+    "Paper PDF downloaded from aclanthology.org/2021.findings-acl.182.pdf",
+    "Data may need to be requested from authors: zilongzheng@cs.ucla.edu"
+  ]
+}

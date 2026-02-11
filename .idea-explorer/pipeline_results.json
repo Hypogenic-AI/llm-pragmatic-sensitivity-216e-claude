@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "stages": {
+    "resource_finder": {
+      "success": true,
+      "completion_marker": "/workspaces/llm-pragmatic-sensitivity-216e-claude/.resource_finder_complete",
+      "outputs": {
+        "literature_review": "/workspaces/llm-pragmatic-sensitivity-216e-claude/literature_review.md",
+        "resources_catalog": "/workspaces/llm-pragmatic-sensitivity-216e-claude/resources.md",
+        "papers_dir": "/workspaces/llm-pragmatic-sensitivity-216e-claude/papers",
+        "datasets_dir": "/workspaces/llm-pragmatic-sensitivity-216e-claude/datasets",
+        "code_dir": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code"
+      },
+      "log_file": "/workspaces/llm-pragmatic-sensitivity-216e-claude/logs/resource_finder_claude.log",
+      "transcript_file": "/workspaces/llm-pragmatic-sensitivity-216e-claude/logs/resource_finder_claude_transcript.jsonl",
+      "elapsed_time": 3739.153212070465
+    },
+    "experiment_runner": {
+      "success": true,
+      "return_code": 0,
+      "elapsed_time": 2257.1617889404297,
+      "log_file": "/workspaces/llm-pragmatic-sensitivity-216e-claude/logs/execution_claude.log",
+      "transcript_file": "/workspaces/llm-pragmatic-sensitivity-216e-claude/logs/execution_claude_transcript.jsonl"
+    }
+  },
+  "work_dir": "/workspaces/llm-pragmatic-sensitivity-216e-claude"
+}

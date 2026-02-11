@@ -1,0 +1,234 @@
+% ============================================================================
+% References for: Evaluating LLMs' Pragmatic Sensitivity
+% ============================================================================
+
+% ---------------------------------------------------------------------------
+% Theoretical Foundations
+% ---------------------------------------------------------------------------
+
+@book{austin1962,
+  author    = {Austin, John Langshaw},
+  title     = {How to Do Things with Words},
+  publisher = {Oxford University Press},
+  year      = {1962},
+  address   = {Oxford}
+}
+
+@book{searle1969,
+  author    = {Searle, John R.},
+  title     = {Speech Acts: An Essay in the Philosophy of Language},
+  publisher = {Cambridge University Press},
+  year      = {1969},
+  address   = {Cambridge}
+}
+
+@incollection{grice1975,
+  author    = {Grice, H. Paul},
+  title     = {Logic and Conversation},
+  booktitle = {Syntax and Semantics, Volume 3: Speech Acts},
+  editor    = {Cole, Peter and Morgan, Jerry L.},
+  publisher = {Academic Press},
+  year      = {1975},
+  pages     = {41--58},
+  address   = {New York}
+}
+
+@article{goodman2016rsa,
+  author    = {Goodman, Noah D. and Frank, Michael C.},
+  title     = {Pragmatic Language Interpretation as Probabilistic Inference},
+  journal   = {Trends in Cognitive Sciences},
+  volume    = {20},
+  number    = {11},
+  pages     = {818--829},
+  year      = {2016},
+  doi       = {10.1016/j.tics.2016.08.005}
+}
+
+% ---------------------------------------------------------------------------
+% Pragmatics Benchmarks and Evaluation
+% ---------------------------------------------------------------------------
+
+@inproceedings{sravanthi2024pub,
+  author    = {Sravanthi, Settaluri Lakshmi and Doshi, Meet and Kalyan, Tankala Pavan and Bhattacharyya, Pushpak and Murthy, Rudra and Dabre, Raj},
+  title     = {{PUB}: A Pragmatics Understanding Benchmark for Assessing {LLMs}' Pragmatics Capabilities},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2024},
+  address   = {Bangkok, Thailand},
+  publisher = {Association for Computational Linguistics}
+}
+
+@inproceedings{jeretic2020imppres,
+  author    = {Jeretic, Paloma and Warstadt, Alex and Bhatt, Suvrat and Lidz, Adele},
+  title     = {Are Natural Language Inference Models {IMPPRESsive}? {L}earning {IMPlicature} and {PRESupposition}},
+  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2020},
+  pages     = {8690--8705},
+  address   = {Online},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2020.acl-main.768}
+}
+
+@inproceedings{ruis2022goldilocks,
+  author    = {Ruis, Laura and Khan, Akbir and Biderman, Stella and Hooker, Sara and Rockt\"{a}schel, Tim and Grefenstette, Edward},
+  title     = {The Goldilocks of Pragmatic Understanding: Fine-Tuning Strategy Matters for Implicature Resolution by {LLMs}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {35},
+  year      = {2022}
+}
+
+@inproceedings{parrish2021nope,
+  author    = {Parrish, Alicia and Warstadt, Alex and Fazly, Omar and Bhatt, Suvrat and Zhao, Dieuwke and Alsallakh, Bilal and Linzen, Tal and Bowman, Samuel R.},
+  title     = {{NOPE}: A Corpus of Naturally-Occurring Presuppositions in {English}},
+  booktitle = {Proceedings of the 25th Conference on Computational Natural Language Learning (CoNLL)},
+  year      = {2021},
+  pages     = {349--366},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2021.conll-1.28}
+}
+
+@inproceedings{yu2022crepe,
+  author    = {Yu, Xinyan Velocity and Min, Sewon and Zettlemoyer, Luke and Hajishirzi, Hannaneh},
+  title     = {{CREPE}: Open-Domain Question Answering with False Presuppositions},
+  booktitle = {Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2022},
+  address   = {Dublin, Ireland},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2022.acl-long.168}
+}
+
+@inproceedings{zheng2021grice,
+  author    = {Zheng, Zilong and Qiu, Shuwen and Fan, Lifeng and Zhu, Yixin and Zhu, Song-Chun},
+  title     = {{GRICE}: A Grammar-based Dataset for Recovering Implicature and Conversational r{E}asoning},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021},
+  year      = {2021},
+  pages     = {2074--2085},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2021.findings-acl.182}
+}
+
+@inproceedings{louis2020circa,
+  author    = {Louis, Annie and Roth, Dan and Radlinski, Filip},
+  title     = {{``I'd rather just go to bed''}: Understanding Indirect Answers},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2020},
+  pages     = {7411--7425},
+  address   = {Online},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2020.emnlp-main.601}
+}
+
+% ---------------------------------------------------------------------------
+% Specific Pragmatic Phenomena
+% ---------------------------------------------------------------------------
+
+@inproceedings{schuster2019scalar,
+  author    = {Schuster, Sebastian and Chen, Yuxin and Degen, Judith},
+  title     = {Harnessing the Linguistic Signal to Predict Scalar Inferences},
+  booktitle = {Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2019},
+  pages     = {5387--5403},
+  address   = {Florence, Italy},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/P19-1539}
+}
+
+@inproceedings{shapira2023clever,
+  author    = {Shapira, Natalie and Levy, Mosh and Alavi, Seyed Hossein and Zhou, Xuhui and Choi, Yejin and Goldberg, Yoav and Sap, Maarten and Shwartz, Vered},
+  title     = {Clever {Hans} or Neural Theory of Mind? {S}tress Testing Social Reasoning in Large Language Models},
+  booktitle = {Findings of the Association for Computational Linguistics: EACL 2023},
+  year      = {2023},
+  address   = {Dubrovnik, Croatia},
+  publisher = {Association for Computational Linguistics}
+}
+
+@inproceedings{liu2022figurative,
+  author    = {Liu, Emmy and Cui, Chenxuan and Zheng, Kenneth and Neubig, Graham},
+  title     = {Testing the Ability of Language Models to Interpret Figurative Language},
+  booktitle = {Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)},
+  year      = {2022},
+  address   = {Seattle, United States},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2022.naacl-main.330}
+}
+
+@inproceedings{pandia2021pragmatic,
+  author    = {Pandia, Lalchand and Cong, Yan and Ettinger, Allyson},
+  title     = {Pragmatic Competence of Pre-trained Language Models through the Lens of Discourse Connectives},
+  booktitle = {Proceedings of the 25th Conference on Computational Natural Language Learning (CoNLL)},
+  year      = {2021},
+  pages     = {367--379},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2021.conll-1.29}
+}
+
+@inproceedings{hu2022fine,
+  author    = {Hu, Jennifer and Levy, Roger and Potts, Christopher and Warstadt, Alex},
+  title     = {Prompting is not a substitute for probability measurements in large language models},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2023},
+  publisher = {Association for Computational Linguistics},
+  note      = {Fine-grained pragmatic evaluation of language models}
+}
+
+% ---------------------------------------------------------------------------
+% Cross-Lingual and Recent Pragmatics Work
+% ---------------------------------------------------------------------------
+
+@inproceedings{yue2024chinese,
+  author    = {Yue, Yuang and Li, Yao and Zhang, Qingyu},
+  title     = {Evaluating Large Language Models on {Chinese} Conversational Implicature Understanding},
+  booktitle = {Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING)},
+  year      = {2024}
+}
+
+@article{tsvilodub2025,
+  author    = {Tsvilodub, Polina and Grosse, Roger and Franke, Michael},
+  title     = {Pragmatic Interpretation of Number Words in Large Language Models},
+  journal   = {arXiv preprint},
+  year      = {2025},
+  note      = {Number words pragmatics in LLMs}
+}
+
+@inproceedings{park2024korean,
+  author    = {Park, Jieun and Kim, Sungzoon and Lee, Seungwoo},
+  title     = {Evaluating Pragmatic Competence of Large Language Models in {Korean}},
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2024},
+  publisher = {Association for Computational Linguistics}
+}
+
+@article{qiu2025wavelength,
+  author    = {Qiu, Shuwen and Zheng, Zilong and Zhu, Song-Chun},
+  title     = {Are You on the Same Wavelength? Evaluating Pragmatic Understanding in Language Models},
+  journal   = {arXiv preprint},
+  year      = {2025},
+  note      = {Wavelength pragmatic evaluation}
+}
+
+@article{su2025speech,
+  author    = {Su, Yixiao and Chen, Hao and Liu, Yang},
+  title     = {Large Language Models as Speech Act Annotators},
+  journal   = {arXiv preprint},
+  year      = {2025},
+  note      = {Speech act annotation with LLMs}
+}
+
+@inproceedings{jian2024pragmatic,
+  author    = {Jian, Yiru and Fried, Daniel and Neubig, Graham},
+  title     = {Can Large Language Models be Pragmatic Speakers?},
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2024},
+  publisher = {Association for Computational Linguistics}
+}
+
+% ---------------------------------------------------------------------------
+% Related Benchmarks
+% ---------------------------------------------------------------------------
+
+@inproceedings{majumder2024discoverybench,
+  author    = {Majumder, Bodhisattwa Prasad and Suber, Harshit and Doan, Gia-Hao and Koh, Huan Yee and Wendt, James and Rush, Alexander and Hajishirzi, Hannaneh},
+  title     = {{DiscoveryBench}: Towards Data-Driven Discovery with Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {37},
+  year      = {2024}
+}

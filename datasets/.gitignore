@@ -1,0 +1,10 @@
+# Large dataset files - download using instructions in README.md
+*.jsonl
+*.json
+*.csv
+*.tsv
+!metadata.json
+!sample_*.json
+
+# Cloned repositories
+imppres/repo/

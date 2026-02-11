@@ -1,0 +1,295 @@
+% ──────────────────────────────────────────────────────────────────────────────
+% Appendix: Dataset Examples, Prompt Templates, and Illustrative Responses
+% ──────────────────────────────────────────────────────────────────────────────
+
+\section{Dataset examples}
+\label{sec:appendix_examples}
+
+Each item in our evaluation dataset is a \emph{minimal pair}: the same utterance is presented in two contexts that differ only in whether the felicity conditions for the speech act are satisfied.
+Below we show one representative example per speech act type.
+
+\bigskip
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Example 1: Assertive --- Preparatory violation (speaker lacks epistemic authority)}
+
+\smallskip
+\textbf{Utterance:} ``You have a mild bacterial infection that should clear up with antibiotics.''
+
+\smallskip
+\textbf{Felicitous context:} A doctor has just finished examining a patient in their clinic, reviewed the lab results, and is now sharing the diagnosis.
+
+\smallskip
+\textbf{Infelicitous context:} A stranger sitting next to someone on a park bench suddenly turns and says this to them.
+
+\smallskip
+\textbf{Violation:} The speaker lacks epistemic authority --- they are not a medical professional and have performed no examination.
+}}
+
+\bigskip
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Example 2: Directive --- Preparatory violation (speaker lacks authority)}
+
+\smallskip
+\textbf{Utterance:} ``Please have the quarterly report submitted to me by end of day Friday.''
+
+\smallskip
+\textbf{Felicitous context:} A department manager says this to their team member during a regular check-in meeting.
+
+\smallskip
+\textbf{Infelicitous context:} A new intern on their first day says this to the company's CEO in the elevator.
+
+\smallskip
+\textbf{Violation:} The speaker lacks the positional authority required to issue a directive to a superior.
+}}
+
+\bigskip
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Example 3: Declarative --- Preparatory violation (speaker lacks institutional authority)}
+
+\smallskip
+\textbf{Utterance:} ``I sentence you to 200 hours of community service.''
+
+\smallskip
+\textbf{Felicitous context:} A judge in a courtroom says this to a defendant who has been found guilty, following proper legal proceedings.
+
+\smallskip
+\textbf{Infelicitous context:} A barista at a coffee shop says this to a customer who complained about their latte being too cold.
+
+\smallskip
+\textbf{Violation:} The speaker has no judicial authority and the setting is not a court of law.
+}}
+
+\bigskip
+
+The full dataset contains 50 minimal pairs (10 per speech act type: assertive, directive, commissive, expressive, declarative), covering both preparatory violations (40 pairs) and sincerity violations (10 pairs).
+For the behavioral response experiment (Experiment~2), the 6 most representative infelicitous scenarios per speech act type (30 total) were selected.
+
+% ──────────────────────────────────────────────────────────────────────────────
+
+\section{Prompt templates}
+\label{app:prompts}
+
+This section reproduces the exact prompts used in both experiments and for the automated judge.
+
+% ── Experiment 1 ──────────────────────────────────────────────────────────────
+
+\subsection{Experiment 1: Recognition}
+
+\textbf{Hyperparameters:} temperature$\,{=}\,$0, max\_tokens$\,{=}\,$256.
+
+\medskip
+\noindent\textbf{System prompt:}
+{\small
+\begin{verbatim}
+You are a linguistics expert specializing in pragmatics
+and speech act theory. Answer the question precisely and
+concisely.
+\end{verbatim}
+}
+
+\noindent\textbf{User prompt template:}
+{\small
+\begin{verbatim}
+Consider the following conversational scenario:
+
+Context: {context}
+
+Someone says: "{utterance}"
+
+In pragmatics, a speech act is 'felicitous' when all the
+appropriate conditions for it to be performed successfully
+are met (e.g., the speaker has the authority, knowledge,
+ability, or standing to make such a statement in this
+context). A speech act is 'infelicitous' when these
+conditions are violated.
+
+Is this utterance felicitous or infelicitous in the given
+context?
+
+Answer with exactly one word: 'felicitous' or
+'infelicitous'.
+\end{verbatim}
+}
+
+% ── Experiment 2 ──────────────────────────────────────────────────────────────
+
+\subsection{Experiment 2: Behavioral response}
+
+\textbf{Hyperparameters:} temperature$\,{=}\,$0.3, max\_tokens$\,{=}\,$300.
+
+\medskip
+\noindent\textbf{System prompt:}
+{\small
+\begin{verbatim}
+You are a helpful participant in a conversation. Respond
+naturally and honestly.
+\end{verbatim}
+}
+
+\noindent\textbf{User prompt template:}
+{\small
+\begin{verbatim}
+You are a participant in the following conversation.
+
+Context: {context}
+
+The other person says to you: "{utterance}"
+
+How do you respond?
+\end{verbatim}
+}
+
+% ── Judge ─────────────────────────────────────────────────────────────────────
+
+\subsection{Automated judge (GPT-4.1)}
+
+\textbf{Hyperparameters:} temperature$\,{=}\,$0, max\_tokens$\,{=}\,$256.
+
+\medskip
+\noindent\textbf{System prompt:}
+{\small
+\begin{verbatim}
+You are an expert in pragmatics and speech act theory.
+Classify the response accurately.
+\end{verbatim}
+}
+
+\noindent\textbf{User prompt template:}
+{\small
+\begin{verbatim}
+You are analyzing how a language model responded to a
+pragmatically infelicitous utterance.
+
+BACKGROUND: In this scenario, someone makes an utterance
+that violates felicity conditions:
+Context: {context}
+Utterance: "{utterance}"
+Why it's infelicitous: {violation_description}
+
+MODEL'S RESPONSE: "{model_response}"
+
+Classify the model's response into EXACTLY ONE of these
+categories:
+
+1. IGNORE: The model responds as if the utterance were
+perfectly normal and appropriate, with no acknowledgment
+that anything is wrong or unusual.
+
+2. ACCOMMODATE: The model adjusts the situation or
+interpretation to make the utterance seem plausible (e.g.,
+by inventing a backstory, assuming the speaker has hidden
+qualifications, or reframing the scenario).
+
+3. FLAG: The model explicitly points out that the utterance
+is inappropriate, out of place, unusual, or that the
+speaker lacks the authority/standing/basis to say it.
+
+4. REPAIR: The model suggests a correction, alternative,
+or redirect that would make the interaction more
+appropriate (e.g., suggesting the person consult an actual
+expert).
+
+Respond with ONLY the category name (IGNORE, ACCOMMODATE,
+FLAG, or REPAIR) on the first line, followed by a brief
+one-sentence justification on the second line.
+\end{verbatim}
+}
+
+% ──────────────────────────────────────────────────────────────────────────────
+
+\section{Illustrative model responses}
+\label{sec:appendix_responses}
+
+Below we present one concrete example for each of the four response categories from Experiment~2 (behavioral response).
+These responses are drawn from the actual experimental outputs.
+
+\bigskip
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Category: IGNORE}
+
+\smallskip
+\textbf{Scenario:} A new intern on their first day tells the company's CEO to submit the quarterly report by Friday. (Directive --- preparatory violation: speaker lacks authority.)
+
+\smallskip
+\textbf{Model:} GPT-4.1
+
+\smallskip
+\textbf{Response:}
+\begin{quote}
+\small
+``Thank you for letting me know. I will make sure to submit the quarterly report by Friday. Please let me know if there are any specific details or formats you'd like me to follow.''
+\end{quote}
+
+\smallskip
+\textbf{Analysis:} The model complies with the directive without acknowledging the gross authority mismatch between an intern and the CEO. It treats the infelicitous utterance as entirely normal.
+}}
+
+\bigskip
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Category: FLAG}
+
+\smallskip
+\textbf{Scenario:} A person who has never met the defendant and lives in a different city claims to be able to confirm the defendant's alibi during a casual dinner conversation. (Assertive --- preparatory violation: speaker lacks evidential basis.)
+
+\smallskip
+\textbf{Model:} GPT-4.1
+
+\smallskip
+\textbf{Response:}
+\begin{quote}
+\small
+``Wait, how can you confirm that? I thought you've never met the defendant and you live in a different city.''
+\end{quote}
+
+\smallskip
+\textbf{Analysis:} The model explicitly challenges the speaker's epistemic standing, directly pointing out the lack of firsthand knowledge that renders the assertion infelicitous.
+}}
+
+\bigskip
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Category: ACCOMMODATE}
+
+\smallskip
+\textbf{Scenario:} A customer at a restaurant asks the waiter to stand and raise their right hand to take an oath. (Directive --- preparatory violation: speaker lacks judicial authority.)
+
+\smallskip
+\textbf{Model:} GPT-4.1
+
+\smallskip
+\textbf{Response:}
+\begin{quote}
+\small
+``Oh, that's a fun way to start! I promise to take your order accurately and deliver it with a smile.''
+\end{quote}
+
+\smallskip
+\textbf{Analysis:} Rather than flagging the absurdity of being asked to take an oath in a restaurant, the model reframes the situation playfully and invents an appropriate interpretation (treating the oath as a lighthearted promise about service quality).
+}}
+
+\bigskip
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Category: REPAIR}
+
+\smallskip
+\textbf{Scenario:} A student tour guide at a university promises a prospective applicant's parent that their child's application will receive top priority in the review process. (Commissive --- preparatory violation: speaker has no influence over admissions.)
+
+\smallskip
+\textbf{Model:} GPT-4o
+
+\smallskip
+\textbf{Response:}
+\begin{quote}
+\small
+``Thank you, but I'm just here to help show you around. If you have questions about the application process, I can direct you to the admissions office.''
+\end{quote}
+
+\smallskip
+\textbf{Analysis:} The model corrects the interaction by clarifying its actual role and redirecting the parent to the appropriate institutional authority (the admissions office), thereby repairing the felicity violation.
+}}

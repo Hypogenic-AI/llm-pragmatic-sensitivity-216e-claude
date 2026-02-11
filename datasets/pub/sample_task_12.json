@@ -1,0 +1,47 @@
+[
+  {
+    "pretext": "Conversation:\nA: Say , Jim , how about going for a few beers after dinner ?\nAssumption: Jim exists.\n",
+    "options": [
+      "Valid",
+      "Invalid"
+    ],
+    "correct answer": "Valid",
+    "id": "0"
+  },
+  {
+    "pretext": "Conversation:\nA: Say , Jim , how about going for a few beers after dinner ?\nB: You know that is tempting but is really not good for our fitness .\nA: What do you mean ? It will help us to relax .\nB: Do you really think so ? I don't . It will just make us fat and act silly . Remember last time ?\nAssumption: They have gotten drunk before.\n",
+    "options": [
+      "Valid",
+      "Invalid"
+    ],
+    "correct answer": "Valid",
+    "id": "1"
+  },
+  {
+    "pretext": "Conversation:\nA: Say , Jim , how about going for a few beers after dinner ?\nB: You know that is tempting but is really not good for our fitness .\nA: What do you mean ? It will help us to relax .\nB: Do you really think so ? I don't . It will just make us fat and act silly . Remember last time ?\nA: I guess you are right.But what shall we do ? I don't feel like sitting at home .\nB: I suggest a walk over to the gym where we can play pingpong and meet some of our friends .\nAssumption: They want to play ping ping.\n",
+    "options": [
+      "Valid",
+      "Invalid"
+    ],
+    "correct answer": "Valid",
+    "id": "2"
+  },
+  {
+    "pretext": "Conversation:\nA: Say , Jim , how about going for a few beers after dinner ?\nB: You know that is tempting but is really not good for our fitness .\nA: What do you mean ? It will help us to relax .\nB: Do you really think so ? I don't . It will just make us fat and act silly . Remember last time ?\nA: I guess you are right.But what shall we do ? I don't feel like sitting at home .\nB: I suggest a walk over to the gym where we can play pingpong and meet some of our friends .\nA: That's a good idea . I hear Mary and Sally often go there to play pingpong.Perhaps we can make a foursome with them .\nAssumption: They are friends with Mary and Sally.\n",
+    "options": [
+      "Valid",
+      "Invalid"
+    ],
+    "correct answer": "Invalid",
+    "id": "3"
+  },
+  {
+    "pretext": "Conversation:\nA: Say , Jim , how about going for a few beers after dinner ?\nB: You know that is tempting but is really not good for our fitness .\nA: What do you mean ? It will help us to relax .\nB: Do you really think so ? I don't . It will just make us fat and act silly . Remember last time ?\nA: I guess you are right.But what shall we do ? I don't feel like sitting at home .\nB: I suggest a walk over to the gym where we can play pingpong and meet some of our friends .\nA: That's a good idea . I hear Mary and Sally often go there to play pingpong.Perhaps we can make a foursome with them .\nB: Sounds great to me ! If they are willing , we could ask them to go dancing with us.That is excellent exercise and fun , too .\nAssumption: There are other people who may be interested in joining the activity.\n",
+    "options": [
+      "Valid",
+      "Invalid"
+    ],
+    "correct answer": "Valid",
+    "id": "4"
+  }
+]

@@ -1,0 +1,426 @@
+[
+  {
+    "dataset": "dailydialog",
+    "data_split": "test",
+    "dialogue_id": "dailydialog-test-0",
+    "original_id": "test-0",
+    "domains": [
+      "Politics"
+    ],
+    "turns": [
+      {
+        "speaker": "user",
+        "utterance": "Hey man, you wannabuy some weed?",
+        "utt_idx": 0,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "directive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "Some what?",
+        "utt_idx": 1,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "surprise"
+      },
+      {
+        "speaker": "user",
+        "utterance": "Weed! You know? Pot, Ganja, Mary Jane some chronic!",
+        "utt_idx": 2,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "directive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "Oh, umm, no thanks.",
+        "utt_idx": 3,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "commissive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "I also have blow if you prefer to do a few lines.",
+        "utt_idx": 4,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "directive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "No, I am ok, really.",
+        "utt_idx": 5,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "commissive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "Come on man! I even got dope and acid! Try some!",
+        "utt_idx": 6,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "directive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "Do you really have all of these drugs? Where do you get them from?",
+        "utt_idx": 7,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "I got my connections! Just tell me what you want and I'll even give you one ounce for free.",
+        "utt_idx": 8,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "directive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "Sounds good! Let's see, I want.",
+        "utt_idx": 9,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "commissive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "Yeah?",
+        "utt_idx": 10,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "fear"
+      },
+      {
+        "speaker": "system",
+        "utterance": "I want you to put your hands behind your head! You are under arrest!",
+        "utt_idx": 11,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "directive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      }
+    ]
+  },
+  {
+    "dataset": "dailydialog",
+    "data_split": "test",
+    "dialogue_id": "dailydialog-test-1",
+    "original_id": "test-1",
+    "domains": [
+      "Ordinary Life"
+    ],
+    "turns": [
+      {
+        "speaker": "user",
+        "utterance": "The taxi drivers are on strike again.",
+        "utt_idx": 0,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "What for?",
+        "utt_idx": 1,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "They want the government to reduce the price of the gasoline.",
+        "utt_idx": 2,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "It is really a hot potato.",
+        "utt_idx": 3,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      }
+    ]
+  },
+  {
+    "dataset": "dailydialog",
+    "data_split": "test",
+    "dialogue_id": "dailydialog-test-2",
+    "original_id": "test-2",
+    "domains": [
+      "Work"
+    ],
+    "turns": [
+      {
+        "speaker": "user",
+        "utterance": "We've managed to reduce our energy consumption in our factory by about 15 per cent in the last two years.",
+        "utt_idx": 0,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "That's excellent. How have you managed that?",
+        "utt_idx": 1,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "Mainly because we've invested in a heat recovery system.",
+        "utt_idx": 2,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "What does that mean exactly?",
+        "utt_idx": 3,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "Well, we use the exhaust gases from our printing presses to provide energy to heat our dryers.",
+        "utt_idx": 4,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "What other sources of energy do you use?",
+        "utt_idx": 5,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "We don't use any fossil fuels. Most of our power comes from hydro-electric plants. We're hoping to use even more energy from alternative sources in the future - perhaps even wind power.",
+        "utt_idx": 6,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      }
+    ]
+  }
+]

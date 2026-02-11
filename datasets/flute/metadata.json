@@ -1,0 +1,20 @@
+{
+  "name": "FLUTE (Figurative Language Understanding)",
+  "source": "huggingface.co/datasets/ColumbiaNLP/FLUTE",
+  "splits": {
+    "train": 7534
+  },
+  "columns": {
+    "train": [
+      "id",
+      "hypothesis",
+      "premise",
+      "idiom",
+      "label",
+      "explanation",
+      "split",
+      "type"
+    ]
+  },
+  "status": "downloaded"
+}

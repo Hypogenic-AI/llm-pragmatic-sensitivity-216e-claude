@@ -1,0 +1,47 @@
+[
+  {
+    "pretext": "Sentence : To add insult to injury, a boy was leading a handsome sheep on a string behind him.",
+    "options": [
+      "To make things worse, a boy was leading a handsome sheep on a string behind him.",
+      "In order to make things a lot better, a boy was leading a handsome sheep on a string behind him."
+    ],
+    "correct answer": "To make things worse, a boy was leading a handsome sheep on a string behind him.",
+    "id": "0"
+  },
+  {
+    "pretext": "Sentence : Oh, you know how it is, mother, when you spend the night having sex with an old flame in public, you just glow a little bit more than usual.",
+    "options": [
+      "Oh, you know how it is, mother, when you spend the night having sex with a former lover in public, you just glow a little bit more than usual.",
+      "Oh, you know how it is, mother, when you spend the night having sex with an absolute stranger in public, you just glow a little bit more than usual."
+    ],
+    "correct answer": "Oh, you know how it is, mother, when you spend the night having sex with a former lover in public, you just glow a little bit more than usual.",
+    "id": "1"
+  },
+  {
+    "pretext": "Sentence : Definitely a good person, but one could tell she believes in the flower power, power of the people and all that jazz from kilometers away.",
+    "options": [
+      "Definitely a good person, but one could tell she believes in the flower power, power of the people and a lot of other things as well from kilometers away.",
+      "Definitely a good person, but one could tell she believes in the flower power, power of the people and nothing else."
+    ],
+    "correct answer": "Definitely a good person, but one could tell she believes in the flower power, power of the people and a lot of other things as well from kilometers away.",
+    "id": "2"
+  },
+  {
+    "pretext": "Sentence : To ask what's it like to be a warden in d.c., Hunting down the bad guys and bringing them to justice and all that jazz.",
+    "options": [
+      "To ask what's it like to be a warden in d.c., Hunting down the bad guys and bringing them to justice and nothing else that is related.",
+      "To ask what's it like to be a warden in d.c., Hunting down the bad guys and bringing them to justice as well as everything else that is related."
+    ],
+    "correct answer": "To ask what's it like to be a warden in d.c., Hunting down the bad guys and bringing them to justice as well as everything else that is related.",
+    "id": "3"
+  },
+  {
+    "pretext": "Sentence : He would smash into it at full tilt.",
+    "options": [
+      "He would smash into it as fast as he could.",
+      "He would smash into it as slowly as he could."
+    ],
+    "correct answer": "He would smash into it as fast as he could.",
+    "id": "4"
+  }
+]

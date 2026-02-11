@@ -1,0 +1,33 @@
+{
+  "name": "NOPE (Naturally-Occurring Presuppositions in English)",
+  "authors": "Parrish et al. (2021)",
+  "description": "NLI dataset for naturally-occurring presupposition triggers in English",
+  "source": "huggingface:tasksource/nope",
+  "original_repo": "github.com/nyu-mll/nope (empty)",
+  "status": "downloaded",
+  "splits": {
+    "train": {
+      "num_rows": 2386
+    },
+    "test": {
+      "num_rows": 346
+    }
+  },
+  "features": [
+    "uid",
+    "premise",
+    "hypothesis",
+    "label",
+    "metadata"
+  ],
+  "files": [
+    {
+      "path": "datasets/nope/train.jsonl",
+      "size": 2398435
+    },
+    {
+      "path": "datasets/nope/test.jsonl",
+      "size": 350424
+    }
+  ]
+}

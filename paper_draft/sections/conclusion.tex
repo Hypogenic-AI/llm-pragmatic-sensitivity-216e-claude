@@ -1,0 +1,15 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \benchname, the first evaluation targeting felicity condition recognition across all five speech act types in the Austin/Searle taxonomy.
+Using minimal pairs that hold utterances constant while varying context, we evaluated seven LLMs on both explicit recognition and conversational behavior.
+
+Our experiments reveal a recognition--behavior gap: frontier models achieve near-perfect accuracy (mean 96.9\%) on felicity classification but ignore violations 40\% of the time in natural conversation.
+Response strategies vary dramatically across models (Cram\'{e}r's $V = 0.309$), with \claudesonnet and \llamamav flagging violations roughly 70\% of the time and \gptfourmini ignoring them 67\% of the time.
+Speech act type also matters: declarative violations are most often ignored (62\%), while assertive and expressive violations are flagged at higher rates (50\%).
+
+These findings have direct implications for LLM deployment.
+Models that silently accept pragmatically inappropriate input---complying with illegitimate directives or endorsing unfounded assertions---may produce helpful-sounding but contextually inappropriate responses.
+Evaluating pragmatic competence requires testing both what models \emph{know} and how they \emph{act}.
+
+Future work should expand the dataset to include subtler violations, validate the automated judge against human annotations, test whether chain-of-thought prompting or explicit pragmatic instructions close the recognition--behavior gap, and extend the evaluation to multilingual settings where felicity conditions may differ.

@@ -1,0 +1,47 @@
+[
+  {
+    "pretext": "Context: X and Y are colleagues who are leaving work on a Friday at the same time.\nQuestion: Do you want me to give you a lift home?\nResponse: I want me to give I a lift home .\n",
+    "options": [
+      "Direct answer",
+      "Indirect answer"
+    ],
+    "correct answer": "Direct answer",
+    "id": "0"
+  },
+  {
+    "pretext": "Context: X wants to know what activities Y likes to do during weekends.\nQuestion: Did you go anywhere last weekend?\nResponse: I did go anywhere last weekend .\n",
+    "options": [
+      "Direct answer",
+      "Indirect answer"
+    ],
+    "correct answer": "Direct answer",
+    "id": "1"
+  },
+  {
+    "pretext": "Context: X and Y are childhood neighbours who unexpectedly run into each other at a cafe.\nQuestion: Should I give you my number?\nResponse: You should give I my number .\n",
+    "options": [
+      "Direct answer",
+      "Indirect answer"
+    ],
+    "correct answer": "Direct answer",
+    "id": "2"
+  },
+  {
+    "pretext": "Context: Y has just told X that he/she is considering switching his/her job.\nQuestion: Is your work physically demanding?\nResponse: My position required that I sit in front of computer all day.\n",
+    "options": [
+      "Direct answer",
+      "Indirect answer"
+    ],
+    "correct answer": "Indirect answer",
+    "id": "3"
+  },
+  {
+    "pretext": "Context: Y has just travelled from a different city to meet X.\nQuestion: Would you like to watch a show?\nResponse: Let's just get drunk at a bar.\n",
+    "options": [
+      "Direct answer",
+      "Indirect answer"
+    ],
+    "correct answer": "Indirect answer",
+    "id": "4"
+  }
+]

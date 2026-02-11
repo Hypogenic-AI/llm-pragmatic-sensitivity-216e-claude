@@ -1,0 +1,47 @@
+[
+  {
+    "pretext": "Speaker_1: The chair was comfortable like a pillow.\nSpeaker_2: The chair was uncomfortable.",
+    "options": [
+      "Agrees",
+      "Disagrees"
+    ],
+    "correct answer": "Disagrees",
+    "id": "0"
+  },
+  {
+    "pretext": "Speaker_1: the man's idea had the creativity of a young child\nSpeaker_2: The idea was very creative",
+    "options": [
+      "Agrees",
+      "Disagrees"
+    ],
+    "correct answer": "Agrees",
+    "id": "1"
+  },
+  {
+    "pretext": "Speaker_1: The girl's taste was as rich as champagne\nSpeaker_2: The girl had cheap and tacky taste.",
+    "options": [
+      "Agrees",
+      "Disagrees"
+    ],
+    "correct answer": "Disagrees",
+    "id": "2"
+  },
+  {
+    "pretext": "Speaker_1: The student has the insight of a goose\nSpeaker_2: The student is unwise",
+    "options": [
+      "Agrees",
+      "Disagrees"
+    ],
+    "correct answer": "Agrees",
+    "id": "3"
+  },
+  {
+    "pretext": "Speaker_1: Her eyes are real intoxication.\nSpeaker_2: Her eyes are ugly.",
+    "options": [
+      "Agrees",
+      "Disagrees"
+    ],
+    "correct answer": "Disagrees",
+    "id": "4"
+  }
+]

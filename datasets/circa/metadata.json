@@ -1,0 +1,20 @@
+{
+  "name": "Circa (Indirect Answers)",
+  "authors": "Louis et al. (2020)",
+  "source": "huggingface.co/datasets/circa",
+  "splits": {
+    "train": 34268
+  },
+  "columns": {
+    "train": [
+      "context",
+      "question-X",
+      "canquestion-X",
+      "answer-Y",
+      "judgements",
+      "goldstandard1",
+      "goldstandard2"
+    ]
+  },
+  "status": "downloaded"
+}

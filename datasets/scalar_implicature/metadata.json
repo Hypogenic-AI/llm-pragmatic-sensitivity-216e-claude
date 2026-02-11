@@ -1,0 +1,22 @@
+{
+  "name": "Implicatures",
+  "source": "huggingface.co/datasets/tasksource/implicatures",
+  "description": "Dataset for evaluating understanding of conversational implicatures",
+  "splits": {
+    "train": 1000
+  },
+  "columns": {
+    "train": [
+      "context",
+      "response",
+      "correct_implicature",
+      "incorrect_implicature"
+    ]
+  },
+  "status": "downloaded",
+  "note": "Scalar implicature tasks are also covered within IMPPRES (facebook/imppres) and PUB datasets. The Schuster et al. (2019) scalar inference dataset was not found as a standalone HuggingFace dataset.",
+  "related_datasets": {
+    "facebook/imppres": "Presupposition and scalar implicature NLI dataset",
+    "tasksource/imppres": "Alternative mirror of IMPPRES"
+  }
+}

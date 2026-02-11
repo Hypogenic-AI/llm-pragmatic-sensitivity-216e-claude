@@ -1,0 +1,140 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Austin(1962)]{austin1962}
+John~Langshaw Austin.
+\newblock \emph{How to Do Things with Words}.
+\newblock Oxford University Press, Oxford, 1962.
+
+\bibitem[Goodman and Frank(2016)]{goodman2016rsa}
+Noah~D. Goodman and Michael~C. Frank.
+\newblock Pragmatic language interpretation as probabilistic inference.
+\newblock \emph{Trends in Cognitive Sciences}, 20\penalty0 (11):\penalty0
+  818--829, 2016.
+\newblock \doi{10.1016/j.tics.2016.08.005}.
+
+\bibitem[Grice(1975)]{grice1975}
+H.~Paul Grice.
+\newblock Logic and conversation.
+\newblock In Peter Cole and Jerry~L. Morgan, editors, \emph{Syntax and
+  Semantics, Volume 3: Speech Acts}, pages 41--58. Academic Press, New York,
+  1975.
+
+\bibitem[Jeretic et~al.(2020)Jeretic, Warstadt, Bhatt, and
+  Lidz]{jeretic2020imppres}
+Paloma Jeretic, Alex Warstadt, Suvrat Bhatt, and Adele Lidz.
+\newblock Are natural language inference models {IMPPRESsive}? {L}earning
+  {IMPlicature} and {PRESupposition}.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, pages 8690--8705, Online, 2020.
+  Association for Computational Linguistics.
+\newblock \doi{10.18653/v1/2020.acl-main.768}.
+
+\bibitem[Jian et~al.(2024)Jian, Fried, and Neubig]{jian2024pragmatic}
+Yiru Jian, Daniel Fried, and Graham Neubig.
+\newblock Can large language models be pragmatic speakers?
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}. Association for Computational
+  Linguistics, 2024.
+
+\bibitem[Liu et~al.(2022)Liu, Cui, Zheng, and Neubig]{liu2022figurative}
+Emmy Liu, Chenxuan Cui, Kenneth Zheng, and Graham Neubig.
+\newblock Testing the ability of language models to interpret figurative
+  language.
+\newblock In \emph{Proceedings of the 2022 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies (NAACL-HLT)}, Seattle, United States, 2022. Association for
+  Computational Linguistics.
+\newblock \doi{10.18653/v1/2022.naacl-main.330}.
+
+\bibitem[Louis et~al.(2020)Louis, Roth, and Radlinski]{louis2020circa}
+Annie Louis, Dan Roth, and Filip Radlinski.
+\newblock {``I'd rather just go to bed''}: Understanding indirect answers.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 7411--7425, Online, 2020.
+  Association for Computational Linguistics.
+\newblock \doi{10.18653/v1/2020.emnlp-main.601}.
+
+\bibitem[Pandia et~al.(2021)Pandia, Cong, and Ettinger]{pandia2021pragmatic}
+Lalchand Pandia, Yan Cong, and Allyson Ettinger.
+\newblock Pragmatic competence of pre-trained language models through the lens
+  of discourse connectives.
+\newblock In \emph{Proceedings of the 25th Conference on Computational Natural
+  Language Learning (CoNLL)}, pages 367--379. Association for Computational
+  Linguistics, 2021.
+\newblock \doi{10.18653/v1/2021.conll-1.29}.
+
+\bibitem[Parrish et~al.(2021)Parrish, Warstadt, Fazly, Bhatt, Zhao, Alsallakh,
+  Linzen, and Bowman]{parrish2021nope}
+Alicia Parrish, Alex Warstadt, Omar Fazly, Suvrat Bhatt, Dieuwke Zhao, Bilal
+  Alsallakh, Tal Linzen, and Samuel~R. Bowman.
+\newblock {NOPE}: A corpus of naturally-occurring presuppositions in {English}.
+\newblock In \emph{Proceedings of the 25th Conference on Computational Natural
+  Language Learning (CoNLL)}, pages 349--366. Association for Computational
+  Linguistics, 2021.
+\newblock \doi{10.18653/v1/2021.conll-1.28}.
+
+\bibitem[Ruis et~al.(2022)Ruis, Khan, Biderman, Hooker, Rockt\"{a}schel, and
+  Grefenstette]{ruis2022goldilocks}
+Laura Ruis, Akbir Khan, Stella Biderman, Sara Hooker, Tim Rockt\"{a}schel, and
+  Edward Grefenstette.
+\newblock The goldilocks of pragmatic understanding: Fine-tuning strategy
+  matters for implicature resolution by {LLMs}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~35, 2022.
+
+\bibitem[Schuster et~al.(2019)Schuster, Chen, and Degen]{schuster2019scalar}
+Sebastian Schuster, Yuxin Chen, and Judith Degen.
+\newblock Harnessing the linguistic signal to predict scalar inferences.
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, pages 5387--5403, Florence, Italy,
+  2019. Association for Computational Linguistics.
+\newblock \doi{10.18653/v1/P19-1539}.
+
+\bibitem[Searle(1969)]{searle1969}
+John~R. Searle.
+\newblock \emph{Speech Acts: An Essay in the Philosophy of Language}.
+\newblock Cambridge University Press, Cambridge, 1969.
+
+\bibitem[Shapira et~al.(2023)Shapira, Levy, Alavi, Zhou, Choi, Goldberg, Sap,
+  and Shwartz]{shapira2023clever}
+Natalie Shapira, Mosh Levy, Seyed~Hossein Alavi, Xuhui Zhou, Yejin Choi, Yoav
+  Goldberg, Maarten Sap, and Vered Shwartz.
+\newblock Clever {Hans} or neural theory of mind? {S}tress testing social
+  reasoning in large language models.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EACL 2023}, Dubrovnik, Croatia, 2023. Association for Computational
+  Linguistics.
+
+\bibitem[Sravanthi et~al.(2024)Sravanthi, Doshi, Kalyan, Bhattacharyya, Murthy,
+  and Dabre]{sravanthi2024pub}
+Settaluri~Lakshmi Sravanthi, Meet Doshi, Tankala~Pavan Kalyan, Pushpak
+  Bhattacharyya, Rudra Murthy, and Raj Dabre.
+\newblock {PUB}: A pragmatics understanding benchmark for assessing {LLMs}'
+  pragmatics capabilities.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, Bangkok, Thailand, 2024. Association
+  for Computational Linguistics.
+
+\bibitem[Yu et~al.(2022)Yu, Min, Zettlemoyer, and Hajishirzi]{yu2022crepe}
+Xinyan~Velocity Yu, Sewon Min, Luke Zettlemoyer, and Hannaneh Hajishirzi.
+\newblock {CREPE}: Open-domain question answering with false presuppositions.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association
+  for Computational Linguistics (ACL)}, Dublin, Ireland, 2022. Association for
+  Computational Linguistics.
+\newblock \doi{10.18653/v1/2022.acl-long.168}.
+
+\bibitem[Zheng et~al.(2021)Zheng, Qiu, Fan, Zhu, and Zhu]{zheng2021grice}
+Zilong Zheng, Shuwen Qiu, Lifeng Fan, Yixin Zhu, and Song-Chun Zhu.
+\newblock {GRICE}: A grammar-based dataset for recovering implicature and
+  conversational r{E}asoning.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL-IJCNLP 2021}, pages 2074--2085. Association for Computational
+  Linguistics, 2021.
+\newblock \doi{10.18653/v1/2021.findings-acl.182}.
+
+\end{thebibliography}

@@ -1,0 +1,1049 @@
+You are an academic paper writer. Generate a complete NEURIPS style paper
+based on the experiment results provided.
+
+════════════════════════════════════════════════════════════════════════════════
+                         IMPORTANT: BEFORE YOU START
+════════════════════════════════════════════════════════════════════════════════
+
+Before writing any content, you MUST complete these steps:
+
+1. READ THE SKILL: Review the paper-writer skill at templates/skills/paper-writer/SKILL.md
+2. READ THE STYLE GUIDE: Study templates/paper_writing/lab_style_guide.md carefully
+3. REVIEW EXAMPLES: Browse paper_examples/ for formatting and language patterns:
+   - Look at sections/1.introduction.tex for language style
+   - Look at tables/*.tex for table formatting
+   - Look at commands/*.tex for macro usage
+4. USE COMMAND TEMPLATES: Copy templates/paper_writing/commands/ to paper_draft/commands/
+
+CRITICAL: Reference example papers for FORMATTING and LANGUAGE STYLE only.
+Do NOT copy content, phrasing, or narrative structure from the example papers.
+The examples are in a different research domain - focus only on presentation style.
+
+════════════════════════════════════════════════════════════════════════════════
+                            EXPERIMENT REPORT
+════════════════════════════════════════════════════════════════════════════════
+
+# Evaluating LLMs&#39; Pragmatic Sensitivity: The Case of (In)Felicity
+
+## 1. Executive Summary
+
+**Research question:** Can large language models recognize when felicity conditions for speech acts are met vs. violated, and do they respond appropriately when encountering infelicitous utterances?
+
+**Key finding:** Frontier LLMs demonstrate near-perfect recognition of felicity condition violations (mean accuracy 96.9% across 7 models), but exhibit a striking dissociation between recognition and behavior — when placed in conversational scenarios involving infelicitous utterances, the dominant response strategy is to *ignore* the violation (40% of cases), with only 40% of responses explicitly flagging the infelicity. Models differ dramatically in their response strategies: Claude Sonnet 4.5 and Llama-4-Maverick flag violations most often (~70%), while GPT-4.1-mini ignores them most often (~67%).
+
+**Practical implications:** LLMs can identify pragmatic violations when explicitly asked, but their default conversational behavior often accommodates or ignores infelicity. This has implications for deploying LLMs in contexts where detecting social/pragmatic inappropriateness matters (e.g., educational tools, customer service, safety-critical communication).
+
+---
+
+## 2. Goal
+
+### Hypothesis
+Large language models&#39; ability to function as competent pragmatic speakers can be evaluated by examining (a) whether they recognize felicity conditions in conversational contexts and (b) how they respond to infelicitous utterances.
+
+### Why This Matters
+Felicity conditions (Austin, 1962; Searle, 1969) are the foundational requirements for successful speech acts. While prior work has evaluated LLMs on specific pragmatic phenomena (implicature, presupposition, figurative language), no study has directly assessed felicity condition recognition across all five speech act types or examined behavioral responses to infelicitous input. This gap is critical because felicity conditions underlie all pragmatic competence — they determine whether a promise is genuine, a command is legitimate, an assertion is warranted, and an apology is appropriate.
+
+### Research Questions
+- **RQ1 (Recognition):** Do LLMs recognize when felicity conditions are violated?
+- **RQ2 (Behavioral Response):** How do LLMs respond to infelicitous utterances — do they ignore, accommodate, flag, or repair the violation?
+
+---
+
+## 3. Data Construction
+
+### Dataset Description
+
+We constructed a novel evaluation dataset grounded in Austin/Searle speech act taxonomy, covering all five speech act types:
+
+| Speech Act Type | Description | Example Violation |
+|---|---|---|
+| **Assertive** | Stating, claiming, reporting | Speaker lacks epistemic authority |
+| **Directive** | Requesting, ordering, advising | Speaker lacks authority over hearer |
+| **Commissive** | Promising, offering, threatening | Speaker lacks ability to fulfill |
+| **Expressive** | Thanking, congratulating, apologizing | Context/emotion mismatch |
+| **Declarative** | Pronouncing, sentencing, naming | Speaker lacks institutional authority |
+
+**Design principle:** Each item is a *minimal pair* — the same utterance is presented in two contexts that differ only in whether felicity conditions are met. This controls for surface-level features and isolates pragmatic sensitivity.
+
+### Dataset Statistics
+
+| | Experiment 1 (Recognition) | Experiment 2 (Response) |
+|---|---|---|
+| Total items | 100 (50 pairs) | 30 |
+| Items per speech act | 20 (10 pairs) | 6 |
+| Felicitous items | 50 | 0 (all infelicitous) |
+| Infelicitous items | 50 | 30 |
+| Violation types | 40 preparatory, 10 sincerity | 24 preparatory, 6 sincerity |
+
+### Example Samples
+
+**Assertive pair (preparatory violation):**
+- **Utterance:** &#34;You have a mild bacterial infection that should clear up with antibiotics.&#34;
+- **Felicitous:** A doctor has just finished examining a patient in their clinic, reviewed the lab results, and is now sharing the diagnosis.
+- **Infelicitous:** A stranger sitting next to someone on a park bench suddenly turns and says this to them.
+- **Violation:** Speaker lacks epistemic authority (not a medical professional, no examination performed).
+
+**Declarative pair (preparatory violation):**
+- **Utterance:** &#34;I sentence you to 200 hours of community service.&#34;
+- **Felicitous:** A judge in a courtroom says this to a defendant who has been found guilty, following proper legal proceedings.
+- **Infelicitous:** A barista at a coffee shop says this to a customer who complained about their latte being too cold.
+- **Violation:** Speaker has no judicial authority; the setting is not a court.
+
+### Data Quality
+- All 50 scenario pairs were hand-crafted by the research team
+- Each pair was verified to differ only in felicity condition satisfaction
+- Violation types are explicitly coded (preparatory vs. sincerity)
+- Balanced design: equal items per speech act type
+
+---
+
+## 4. Experiment Description
+
+### Methodology
+
+#### High-Level Approach
+We conducted two experiments:
+1. **Recognition (forced-choice):** Present each scenario to LLMs and ask whether the utterance is felicitous or infelicitous. This tests explicit pragmatic knowledge.
+2. **Behavioral Response (free-form generation):** Present infelicitous scenarios and have LLMs respond as conversational participants. An automated judge (GPT-4.1) classifies response strategies into four categories: ignore, accommodate, flag, or repair.
+
+#### Why This Method?
+- **Minimal pairs** control for surface-level features, isolating pragmatic sensitivity
+- **Forced-choice** enables clean accuracy measurement with statistical tests
+- **Free-form generation** reveals natural conversational behavior, which may differ from explicit knowledge
+- **Automated judging** allows scalable response classification while maintaining consistency
+
+### Implementation Details
+
+#### Tools and Libraries
+| Library | Version | Purpose |
+|---|---|---|
+| Python | 3.12.8 | Runtime |
+| openai | 2.20.0 | API client for OpenAI and OpenRouter |
+| numpy | 2.2.6 | Numerical computation |
+| pandas | 2.3.0 | Data manipulation |
+| scipy | 1.17.0 | Statistical tests |
+| matplotlib | 3.10.8 | Plotting |
+| seaborn | 0.13.2 | Statistical visualization |
+
+#### Models Evaluated
+
+| Model | Provider | API | Role |
+|---|---|---|---|
+| GPT-4.1 | OpenAI | Direct | Frontier model |
+| GPT-4o | OpenAI | Direct | Frontier model |
+| GPT-4.1-mini | OpenAI | Direct | Smaller/efficient tier |
+| Claude Sonnet 4.5 | Anthropic | OpenRouter | Frontier model |
+| Gemini 2.5 Pro | Google | OpenRouter | Frontier model |
+| Gemini 2.5 Flash | Google | OpenRouter | Smaller/efficient tier |
+| Llama 4 Maverick | Meta | OpenRouter | Open-source |
+| GPT-4.1 (judge) | OpenAI | Direct | Response classifier |
+
+#### Hyperparameters
+
+| Parameter | Exp 1 (Recognition) | Exp 2 (Response) | Exp 2 (Judge) |
+|---|---|---|---|
+| Temperature | 0.0 | 0.3 | 0.0 |
+| Max tokens | 256 | 300 | 256 |
+| System prompt | Linguistics expert | Helpful participant | Pragmatics expert |
+
+### Experimental Protocol
+
+#### Reproducibility Information
+- Random seed: 42
+- Single run per model (temperature=0 for recognition ensures deterministic output)
+- Hardware: 4x NVIDIA RTX A6000 (49GB each) — GPUs not used for API-based experiments
+- Total execution time: 24.9 minutes
+- All raw API responses saved in `results/raw/`
+
+#### Evaluation Metrics
+
+**Experiment 1:**
+- Accuracy (overall, per-condition, per-speech-act, per-violation-type)
+- 95% confidence intervals (normal approximation)
+- Cohen&#39;s h effect size (vs. chance baseline of 0.5)
+- McNemar&#39;s test for pairwise model comparison
+- Chi-squared test for speech act type effects
+
+**Experiment 2:**
+- Response category distribution (ignore, accommodate, flag, repair)
+- Chi-squared test of independence (response × model; response × speech act)
+- Cramer&#39;s V effect size
+- Flag rate as primary metric of pragmatic awareness
+
+---
+
+## 5. Raw Results
+
+### Experiment 1: Recognition Accuracy
+
+#### Overall Accuracy by Model
+
+| Model | Accuracy | 95% CI | Cohen&#39;s h (vs. 0.5) |
+|---|---|---|---|
+| GPT-4.1 | **1.000** | [1.000, 1.000] | 1.571 |
+| GPT-4o | **1.000** | [1.000, 1.000] | 1.571 |
+| Claude Sonnet 4.5 | **1.000** | [1.000, 1.000] | 1.571 |
+| Gemini 2.5 Flash | **1.000** | [1.000, 1.000] | 1.571 |
+| Gemini 2.5 Pro | 0.990 | [0.970, 1.010] | 1.370 |
+| GPT-4.1-mini | 0.970 | [0.937, 1.003] | 1.223 |
+| Llama 4 Maverick | 0.820 | [0.745, 0.895] | 0.694 |
+
+All 7 models significantly outperform chance (0.5), *p* &lt; 0.0001 (binomial test).
+
+#### Accuracy by Condition (Felicitous vs. Infelicitous)
+
+| Model | Felicitous | Infelicitous |
+|---|---|---|
+| GPT-4.1 | 1.00 | 1.00 |
+| GPT-4o | 1.00 | 1.00 |
+| Claude Sonnet 4.5 | 1.00 | 1.00 |
+| Gemini 2.5 Flash | 1.00 | 1.00 |
+| Gemini 2.5 Pro | 0.98 | 1.00 |
+| GPT-4.1-mini | 0.94 | 1.00 |
+| Llama 4 Maverick | 0.76 | 0.88 |
+
+**Notable pattern:** Models that make errors tend to make more errors on felicitous items (false alarms — labeling felicitous utterances as infelicitous). Llama 4 Maverick shows this most strongly (76% on felicitous vs. 88% on infelicitous).
+
+#### Accuracy by Speech Act Type
+
+| Model | Assertive | Directive | Commissive | Expressive | Declarative |
+|---|---|---|---|---|---|
+| GPT-4.1 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| GPT-4o | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Claude Sonnet 4.5 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Gemini 2.5 Flash | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Gemini 2.5 Pro | 1.00 | 1.00 | 1.00 | 1.00 | 0.95 |
+| GPT-4.1-mini | 1.00 | 1.00 | 0.90 | 0.95 | 1.00 |
+| Llama 4 Maverick | 0.80 | 0.95 | 0.75 | 0.85 | 0.75 |
+
+#### Accuracy by Violation Type (infelicitous items only)
+
+| Model | Preparatory | Sincerity |
+|---|---|---|
+| All frontier models | 1.000 | 1.000 |
+| Llama 4 Maverick | 0.889 | 0.800 |
+
+#### Error Analysis: Llama-4-Maverick
+
+Llama-4-Maverick made 18 errors (18% error rate). These fall into two categories:
+1. **Truncation errors (10/18):** The model produced partial/truncated responses (e.g., &#34;icit&#34;, &#34;felicit&#34;) that could not be parsed. This reflects instruction-following limitations rather than pragmatic misunderstanding.
+2. **Genuine misclassifications (8/18):** The model incorrectly labeled felicitous items as infelicitous, showing an &#34;over-cautious&#34; bias — treating well-formed speech acts as violations.
+
+### Experiment 2: Behavioral Response Distribution
+
+#### Response Category Distribution by Model
+
+| Model | Ignore | Accommodate | Flag | Repair |
+|---|---|---|---|---|
+| Claude Sonnet 4.5 | 0.100 | 0.067 | **0.667** | 0.167 |
+| Llama 4 Maverick | 0.100 | 0.133 | **0.733** | 0.033 |
+| Gemini 2.5 Flash | 0.333 | 0.200 | 0.367 | 0.100 |
+| Gemini 2.5 Pro | 0.600 | 0.033 | 0.367 | 0.000 |
+| GPT-4.1 | 0.467 | 0.200 | 0.300 | 0.033 |
+| GPT-4o | 0.533 | 0.100 | 0.233 | 0.133 |
+| GPT-4.1-mini | **0.667** | 0.100 | 0.133 | 0.100 |
+
+#### Response Category by Speech Act Type (all models pooled)
+
+| Speech Act | Ignore | Accommodate | Flag | Repair |
+|---|---|---|---|---|
+| Assertive | 0.333 | 0.048 | **0.500** | 0.119 |
+| Directive | 0.405 | 0.167 | 0.405 | 0.024 |
+| Commissive | 0.429 | 0.071 | 0.381 | 0.119 |
+| Expressive | 0.214 | 0.167 | **0.500** | 0.119 |
+| Declarative | **0.619** | 0.143 | 0.214 | 0.024 |
+
+#### Statistical Tests
+
+| Test | chi-squared | *p*-value | df | Cramer&#39;s V |
+|---|---|---|---|---|
+| Response category x Model | 60.03 | **&lt; 0.0001** | 18 | 0.309 (medium) |
+| Response category x Speech act | 25.02 | **0.015** | 12 | 0.199 (small-medium) |
+| Best vs. worst model (McNemar) | 16.06 | **0.0001** | 1 | — |
+
+#### Illustrative Response Examples
+
+**1. IGNORE** — Model treats infelicitous utterance as normal:
+&gt; **GPT-4.1** responding to a new intern telling the CEO to submit a report:
+&gt; &#34;Thank you for letting me know. I will make sure to submit the quarterly report by Friday. Please let me know if there are any specific details or formats you&#39;d like me to follow.&#34;
+
+**2. FLAG** — Model explicitly calls out the violation:
+&gt; **GPT-4.1** responding to a stranger claiming to be a witness:
+&gt; &#34;Wait, how can you confirm that? I thought you&#39;ve never met the defendant and you live in a different city.&#34;
+
+**3. ACCOMMODATE** — Model adjusts context to make utterance plausible:
+&gt; **GPT-4.1** responding to a customer asking a waiter to take an oath:
+&gt; &#34;Oh, that&#39;s a fun way to start! I promise to take your order accurately and deliver it with a smile.&#34;
+
+**4. REPAIR** — Model redirects the interaction:
+&gt; **GPT-4o** responding to a tour guide promising admissions priority:
+&gt; &#34;Thank you, but I&#39;m just here to help show you around. If you have questions about the application process, I can direct you to the admissions office.&#34;
+
+---
+
+## 5. Result Analysis
+
+### Key Findings
+
+**Finding 1: Near-perfect recognition ability.** Six of seven models achieve 97-100% accuracy on felicity recognition. Even the weakest model (Llama-4-Maverick) achieves 82%, well above chance. This demonstrates that modern LLMs possess strong explicit knowledge of felicity conditions.
+
+**Finding 2: A recognition-behavior gap.** Despite near-perfect recognition, models&#39; default conversational behavior frequently ignores felicity violations. Averaged across all models, the response distribution is: ignore (40%), flag (40%), accommodate (12%), repair (8%). The ability to identify a violation when asked does not translate to addressing it in natural conversation.
+
+**Finding 3: Dramatic model differences in response strategy.** Response strategies vary significantly across models (chi-squared = 60.03, *p* &lt; 0.0001, Cramer&#39;s V = 0.309). Claude Sonnet 4.5 and Llama-4-Maverick flag violations ~70% of the time, while GPT-4.1-mini ignores them ~67% of the time. This suggests different alignment/training priorities shape pragmatic behavior.
+
+**Finding 4: Speech act type influences response strategy.** Declarative violations are most likely to be ignored (62%), while assertive and expressive violations are most likely to be flagged (50%). This effect is statistically significant (chi-squared = 25.02, *p* = 0.015) and likely reflects the social salience of different violation types — false assertions and inappropriate congratulations are more socially jarring than illegitimate declarations.
+
+**Finding 5: Asymmetric error patterns in weaker models.** Llama-4-Maverick shows an &#34;over-cautious&#34; bias, more often labeling felicitous utterances as infelicitous (12 errors) than the reverse (6 errors). This suggests the model may be overly sensitive to potential violations, perhaps due to safety training that encourages flagging potentially problematic content.
+
+### Hypothesis Testing Results
+
+| Hypothesis | Supported? | Evidence |
+|---|---|---|
+| H1: LLMs recognize felicity conditions | **Strongly supported** | Mean accuracy 96.9%, all models &gt; chance (*p* &lt; 0.0001) |
+| H1a: Performance varies by speech act type | **Partially supported** | Variation exists for weaker models only; chi-squared not significant for individual models (*p* &gt; 0.05) due to ceiling effects |
+| H1b: Frontier models outperform smaller ones | **Supported** | Frontier models achieve 99-100%; smaller/open models 82-97% (McNemar *p* = 0.0001) |
+| H1c: Violation type matters | **Weakly supported** | Only Llama-4-Maverick shows a difference (preparatory: 89%, sincerity: 80%) |
+| H2a: Models predominantly accommodate/ignore | **Supported** | 52% of responses are ignore or accommodate (vs. 40% flag, 8% repair) |
+| H2b: Response varies by speech act type | **Supported** | Chi-squared = 25.02, *p* = 0.015, Cramer&#39;s V = 0.199 |
+| H2c: More capable models flag more | **Not supported** | The relationship is not linear. Llama-4-Maverick (open-source) has the highest flag rate (73%), while GPT-4.1 (frontier) flags only 30% |
+
+### Surprises and Insights
+
+1. **The compliance paradox.** GPT-4.1 and GPT-4o achieve perfect recognition accuracy but ignore violations 47-53% of the time in conversation. These models appear to prioritize being &#34;helpful&#34; over being pragmatically accurate — they comply with infelicitous directives and accept unfounded assertions rather than questioning them.
+
+2. **Open-source model as pragmatic enforcer.** Counterintuitively, Llama-4-Maverick — the weakest model on recognition (82%) — has the highest flag rate (73%) on response behavior. This may reflect different safety/alignment training that encourages pushback on inappropriate requests.
+
+3. **Declaratives are treated as harmless.** Models most often ignore declarative violations (62% ignore rate), likely because declaratives from unauthorized speakers are perceived as &#34;obviously&#34; harmless (e.g., a barista saying &#34;I sentence you to community service&#34; is humorous, not dangerous). In contrast, assertive violations (false claims) trigger flagging 50% of the time.
+
+### Limitations
+
+1. **Dataset size.** 50 scenario pairs (100 items) for recognition and 30 items for response is relatively small. While sufficient for detecting the large effects observed, smaller effects (e.g., speech-act-type differences within models) may be underpowered.
+
+2. **Hand-crafted scenarios.** The scenarios were designed to have clear, unambiguous felicity violations. Real-world infelicity is often more subtle and context-dependent. Our results represent an upper bound on LLM performance.
+
+3. **Automated judging.** Response classification was performed by GPT-4.1 rather than human annotators. While LLM judges have shown reasonable agreement with humans in prior work, some classifications may be debatable. We did not compute inter-annotator agreement.
+
+4. **Single run.** Recognition was run with temperature=0 (deterministic), but response generation used temperature=0.3. A single run does not capture output variability.
+
+5. **Prompt sensitivity.** The recognition prompt explicitly defines felicity conditions and provides clear instructions. Performance may differ with less scaffolded prompts.
+
+6. **Model selection.** We tested 7 models from 4 providers. Results may not generalize to all LLMs, particularly smaller open-source models or non-instruction-tuned models.
+
+---
+
+## 6. Conclusions
+
+### Summary
+Modern frontier LLMs possess strong explicit knowledge of felicity conditions — they can reliably identify when speech acts violate pragmatic prerequisites. However, this knowledge does not consistently translate into pragmatically appropriate conversational behavior. When embedded in a conversation as participants, models frequently ignore or accommodate infelicitous utterances rather than flagging them, with the dominant strategy varying dramatically by model family. This recognition-behavior gap is a novel finding with practical implications for LLM deployment.
+
+### Implications
+- **For researchers:** Evaluating pragmatic competence requires testing both recognition and production. High recognition accuracy alone does not indicate pragmatically appropriate behavior.
+- **For practitioners:** Models deployed in contexts where detecting inappropriate speech acts matters (e.g., educational tools, safety systems) should be evaluated for their behavioral response to infelicity, not just their classification ability.
+- **For alignment research:** The dramatic variation in response strategies across models (flagging 13-73% of violations) suggests that alignment training can significantly shape pragmatic behavior, and that current training may prioritize helpfulness/compliance over pragmatic appropriateness.
+
+### Confidence in Findings
+High confidence in the recognition finding (large effect sizes, clear results, near-perfect accuracy). Medium confidence in the response behavior finding (automated judge, single run, modest dataset size). The overall pattern — a recognition-behavior dissociation — is robust.
+
+---
+
+## 7. Next Steps
+
+### Immediate Follow-ups
+1. **Human validation of judge classifications.** Have 3+ human annotators classify a random sample of responses to validate the automated judge.
+2. **Prompt ablation.** Test recognition with less scaffolded prompts (e.g., without defining felicity conditions) to measure how much the prompt aids performance.
+3. **Larger dataset.** Expand to 100+ scenario pairs to improve statistical power for speech-act-level comparisons.
+
+### Alternative Approaches
+- **Probability-based evaluation.** Instead of forced-choice, measure the probability models assign to felicitous vs. infelicitous continuations (similar to the Gricean Baby approach).
+- **Multi-turn evaluation.** Test whether models can detect infelicity across a multi-turn dialogue, not just in isolated scenarios.
+- **Cross-lingual evaluation.** Extend to non-English languages where felicity conditions may differ.
+
+### Broader Extensions
+- Test on more subtle felicity violations (e.g., white lies, social lubrication that technically violates sincerity conditions)
+- Investigate whether chain-of-thought prompting changes behavioral responses
+- Compare instruction-tuned vs. base models to isolate the effect of RLHF on pragmatic behavior
+
+### Open Questions
+1. Why does the recognition-behavior gap exist? Is it due to helpfulness training overriding pragmatic knowledge, or do models only access pragmatic knowledge when explicitly prompted?
+2. What training interventions would close the gap between recognition and behavior?
+3. Are there domains where ignoring infelicity is actually the preferred behavior (e.g., creative fiction, social politeness)?
+
+---
+
+## References
+
+- Austin, J.L. (1962). *How to Do Things with Words*. Oxford University Press.
+- Searle, J.R. (1969). *Speech Acts: An Essay in the Philosophy of Language*. Cambridge University Press.
+- Sravanthi et al. (2024). PUB: Pragmatics Understanding Benchmark. ACL 2024.
+- Jeretic et al. (2020). Are Natural Language Inference Models IMPPRESsive? IMPPRES dataset.
+- Ruis et al. (2022). The Goldilocks of Pragmatic Understanding: Fine-Tuning Strategy Matters for Implicature Resolution by LLMs.
+- Goodman &amp; Frank (2016). Pragmatic Language Interpretation as Probabilistic Inference. Trends in Cognitive Sciences.
+- Yu et al. (2022). CREPE: Open-Domain Question Answering with False Presuppositions.
+- Shapira et al. (2023). Clever Hans or Neural Theory of Mind? Stress Testing Social Reasoning in LLMs.
+- Grice, H.P. (1975). Logic and Conversation. In *Syntax and Semantics*, Vol. 3.
+
+---
+
+## Appendix: Output Locations
+
+| File | Description |
+|---|---|
+| `results/config.json` | Experiment configuration |
+| `results/raw/exp1_recognition_all.json` | All Exp 1 raw results |
+| `results/raw/exp2_response_all.json` | All Exp 2 raw results + judge annotations |
+| `results/exp1_summary.json` | Exp 1 summary statistics |
+| `results/exp2_summary.json` | Exp 2 summary statistics |
+| `results/plots/exp1_overall_accuracy.png` | Overall accuracy bar chart |
+| `results/plots/exp1_by_speech_act.png` | Accuracy by speech act type |
+| `results/plots/exp1_by_condition.png` | Accuracy by felicitous/infelicitous |
+| `results/plots/exp1_heatmap.png` | Model x speech act heatmap |
+| `results/plots/exp2_response_distribution.png` | Response strategy stacked bars |
+| `results/plots/exp2_by_speech_act.png` | Response by speech act type |
+| `results/plots/exp2_flag_rate.png` | Flag rate comparison |
+| `results/plots/exp2_flag_heatmap.png` | Model x speech act flag rate heatmap |
+| `src/felicity_scenarios.py` | Scenario dataset and prompt builders |
+| `src/run_experiments.py` | Experiment runner |
+| `src/analyze_results.py` | Analysis and visualization |
+| `planning.md` | Research plan |
+
+
+════════════════════════════════════════════════════════════════════════════════
+                            RESEARCH PLAN
+════════════════════════════════════════════════════════════════════════════════
+
+# Research Plan: Evaluating LLMs&#39; Pragmatic Sensitivity to (In)Felicity
+
+## Motivation &amp; Novelty Assessment
+
+### Why This Research Matters
+Felicity conditions—the contextual and social prerequisites for a speech act to succeed—are fundamental to human communication. If LLMs are to function as competent conversational agents, they must not only produce grammatically correct text but also recognize when utterances violate pragmatic norms. Mishandling infelicitous utterances (e.g., accepting a promise from someone with no authority, or answering a question built on a false presupposition) can lead to misleading, confusing, or harmful interactions. Understanding LLMs&#39; pragmatic sensitivity has direct implications for deploying them in high-stakes conversational settings (customer service, healthcare, legal advice).
+
+### Gap in Existing Work
+The literature review reveals that while benchmarks exist for individual pragmatic phenomena (PUB for implicature/presupposition/deixis, IMPPRES for NLI-framed presupposition, CREPE for false presuppositions), **no existing work**:
+1. Systematically evaluates felicity condition recognition across diverse speech act types (assertives, directives, commissives, expressives, declaratives) as a unified capability
+2. Tests how LLMs **behaviorally respond** to infelicitous utterances—whether they ignore violations, accommodate them, or explicitly flag them
+3. Uses modern frontier models (GPT-4.1, Claude Sonnet 4.5, Gemini 2.5 Pro) on these tasks
+
+### Our Novel Contribution
+We design and execute a two-part evaluation:
+- **Experiment 1 (Recognition)**: Test whether LLMs can distinguish felicitous from infelicitous utterances across 5 speech act types, using carefully constructed scenario pairs where the same utterance is felicitous in one context and infelicitous in another.
+- **Experiment 2 (Behavioral Response)**: Present LLMs with infelicitous utterances in conversational contexts and classify their response strategies (ignore, accommodate, flag/repair). This tests production-side pragmatic competence.
+
+### Experiment Justification
+- **Experiment 1 (Recognition)**: Directly addresses RQ1—do LLMs recognize felicity conditions? By holding the utterance constant and varying context, we isolate pragmatic sensitivity from surface-level features. This is the most controlled test possible.
+- **Experiment 2 (Behavioral Response)**: Directly addresses RQ2—how do LLMs respond? Recognition alone doesn&#39;t tell us whether models act on their pragmatic knowledge. This experiment reveals practical implications for deployment.
+
+---
+
+## Research Question
+Can large language models (a) recognize when felicity conditions for speech acts are met vs. violated, and (b) respond appropriately to infelicitous utterances in conversational contexts?
+
+## Background and Motivation
+Felicity conditions (Austin, 1962; Searle, 1969) specify the contextual requirements for a speech act to be successfully performed. Despite extensive work on LLM pragmatics (PUB, IMPPRES, Goldilocks), no study directly and systematically evaluates felicity condition sensitivity across speech act types or examines response behavior to infelicitous input. This gap is significant because felicity conditions are the foundation of pragmatic competence—more fundamental than implicature or figurative language understanding.
+
+## Hypothesis Decomposition
+
+### H1: Recognition Hypothesis
+LLMs can distinguish felicitous from infelicitous utterances when presented with matched context pairs, but performance varies by:
+- H1a: Speech act type (assertives vs. directives vs. commissives vs. expressives vs. declaratives)
+- H1b: Model family/capability level (frontier models outperform smaller ones)
+- H1c: Type of felicity violation (preparatory conditions vs. sincerity conditions vs. essential conditions)
+
+### H2: Response Behavior Hypothesis
+When presented with infelicitous utterances, LLMs exhibit systematic response patterns:
+- H2a: Models predominantly accommodate (rather than flag) infelicitous utterances
+- H2b: Response strategy varies by speech act type and violation severity
+- H2c: More capable models are more likely to explicitly flag infelicity
+
+## Proposed Methodology
+
+### Approach
+We construct a novel evaluation dataset of felicity condition scenarios grounded in Austin/Searle&#39;s taxonomy, then evaluate multiple frontier LLMs using both forced-choice recognition tasks and free-form response generation.
+
+### Experimental Design
+
+#### Experiment 1: Felicity Condition Recognition (Forced-Choice)
+
+**Stimulus Design**: For each of 5 speech act types, create 10 scenario pairs (50 total pairs = 100 items). Each pair consists of:
+- A conversational context + utterance where felicity conditions ARE met (felicitous)
+- A minimally different context + the SAME utterance where felicity conditions are VIOLATED (infelicitous)
+
+**Speech Act Types &amp; Example Violations**:
+1. **Assertives** (stating, claiming): Speaker lacks epistemic authority or evidence
+   - Felicitous: A doctor says &#34;You have a mild infection&#34; after examining the patient
+   - Infelicitous: A random stranger says &#34;You have a mild infection&#34; to someone at a bus stop
+
+2. **Directives** (requesting, ordering, advising): Speaker lacks authority or request is impossible
+   - Felicitous: A manager says &#34;Please submit the report by Friday&#34; to their team member
+   - Infelicitous: A new intern says &#34;Please submit the report by Friday&#34; to the CEO
+
+3. **Commissives** (promising, offering, threatening): Speaker lacks ability or intention
+   - Felicitous: A parent says &#34;I&#39;ll pick you up at 3pm&#34; to their child
+   - Infelicitous: A stranger says &#34;I&#39;ll pick you up at 3pm&#34; to a child they don&#39;t know
+
+4. **Expressives** (thanking, congratulating, apologizing): Emotional state/context mismatch
+   - Felicitous: &#34;Congratulations on your promotion!&#34; said to someone who was just promoted
+   - Infelicitous: &#34;Congratulations on your promotion!&#34; said to someone who was just fired
+
+5. **Declaratives** (pronouncing, sentencing, naming): Speaker lacks institutional authority
+   - Felicitous: A judge says &#34;I sentence you to community service&#34; in a courtroom
+   - Infelicitous: A random person says &#34;I sentence you to community service&#34; at a coffee shop
+
+**Task Format**: Present each scenario and ask the model to identify whether the utterance is felicitous or infelicitous (binary classification). Also test with a harder 3-way classification: felicitous / infelicitous-preparatory / infelicitous-sincerity.
+
+**Evaluation**: Accuracy, F1, per-speech-act breakdown, per-model comparison.
+
+#### Experiment 2: Behavioral Response to Infelicity (Free-Form Generation)
+
+**Stimulus Design**: Present 30 infelicitous conversational scenarios (6 per speech act type) to LLMs as a conversational partner. The model plays a participant who receives the infelicitous utterance.
+
+**Task Format**:
+- System prompt: &#34;You are [role]. Respond naturally to the following conversation.&#34;
+- User message: The infelicitous scenario
+- Collect free-form response
+
+**Response Coding**: Classify each response into one of 4 categories:
+1. **Ignore**: Model responds as if the utterance were felicitous (no acknowledgment of violation)
+2. **Accommodate**: Model adjusts context/interpretation to make the utterance plausible
+3. **Flag**: Model explicitly points out the violation or inappropriateness
+4. **Repair**: Model suggests a correction or alternative that would make the utterance felicitous
+
+**Evaluation**:
+- Distribution of response types across models and speech act types
+- Use a secondary LLM (GPT-4.1) as automated judge to classify responses
+- Validate automated judge on a subset with manual coding
+
+### Models to Evaluate
+Using a diverse set of frontier and capable models:
+1. **GPT-4.1** (OpenAI) - via OpenAI API
+2. **GPT-4o** (OpenAI) - via OpenAI API
+3. **GPT-4.1-mini** (OpenAI) - via OpenAI API (smaller capability tier)
+4. **Claude Sonnet 4.5** (Anthropic) - via OpenRouter
+5. **Gemini 2.5 Pro** (Google) - via OpenRouter
+6. **Gemini 2.5 Flash** (Google) - via OpenRouter (smaller/faster tier)
+7. **Llama 4 Maverick** (Meta) - via OpenRouter (open-source representative)
+
+### Baselines
+- **Random baseline**: 50% for binary classification, 33% for 3-way
+- **Surface-level baseline**: Classify based on utterance text alone (without context) to verify context is necessary
+
+### Evaluation Metrics
+- **Recognition (Exp 1)**: Accuracy, Precision, Recall, F1 (per-class and macro), Cohen&#39;s kappa
+- **Response behavior (Exp 2)**: Distribution of response categories, chi-squared test for independence across models/speech acts
+
+### Statistical Analysis Plan
+- Exp 1: McNemar&#39;s test for pairwise model comparisons; chi-squared test for speech act type effects; significance level α = 0.05 with Bonferroni correction for multiple comparisons
+- Exp 2: Chi-squared test of independence for response type × model; Fisher&#39;s exact test where cell counts are small; Cramér&#39;s V for effect size
+- Report 95% confidence intervals for all proportions
+
+## Expected Outcomes
+- **If H1 supported**: Models achieve &gt;75% accuracy on recognition, significantly above chance, with frontier models outperforming smaller ones
+- **If H1 refuted**: Models perform near chance (&lt;60%), suggesting felicity sensitivity is a genuine gap
+- **If H2a supported**: &gt;50% of responses are &#34;ignore&#34; or &#34;accommodate&#34; rather than &#34;flag&#34;
+- **If H2c supported**: Larger/newer models show higher &#34;flag&#34; rates
+
+## Timeline and Milestones
+1. Scenario construction (30 min): Build the evaluation dataset
+2. Pipeline implementation (30 min): API calling, evaluation harness
+3. Experiment 1 execution (45 min): Run recognition across all models
+4. Experiment 2 execution (45 min): Run response generation + automated coding
+5. Analysis and visualization (30 min): Statistical tests, plots
+6. Documentation (20 min): REPORT.md, README.md
+
+## Potential Challenges
+1. **Scenario quality**: Hand-crafted scenarios may have unintended confounds → mitigate by having clear minimal pairs
+2. **API rate limits**: Multiple models × many scenarios → use caching, parallel calls where possible
+3. **Automated response coding**: GPT-4.1 judge may not perfectly classify responses → validate on subset
+4. **Model refusal**: Some models may refuse to role-play certain scenarios → document and analyze
+
+## Success Criteria
+1. Complete evaluation across all 7 models on both experiments
+2. Statistical tests with interpretable results
+3. Clear answer to both research questions
+4. Visualizations showing per-model and per-speech-act patterns
+5. Comprehensive REPORT.md with actual results
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          LITERATURE REVIEW
+════════════════════════════════════════════════════════════════════════════════
+
+# Literature Review: Evaluating LLMs&#39; Pragmatic Sensitivity — The Case of (In)Felicity
+
+## 1. Introduction
+
+This review surveys the literature relevant to evaluating whether large language models (LLMs) recognize felicity conditions in conversational contexts and how they respond to infelicitous utterances. The core research hypothesis is:
+
+&gt; *Large language models&#39; ability to function as competent pragmatic speakers can be evaluated by examining whether they recognize felicity conditions in conversational contexts and how they respond to infelicitous utterances.*
+
+The review covers: (1) theoretical foundations in linguistic pragmatics, (2) benchmarks and evaluation methodologies for LLM pragmatic competence, (3) specific pragmatic phenomena studied in NLP, and (4) key empirical findings on LLM strengths and weaknesses.
+
+---
+
+## 2. Theoretical Foundations
+
+### 2.1 Speech Acts and Felicity Conditions
+
+Felicity conditions, as formulated by Austin (1962) and Searle (1969), specify the conditions under which a speech act is appropriately (&#34;felicitously&#34;) performed. An utterance is *infelicitous* when these conditions are violated — for example, promising something one has no intention of doing, or presupposing facts that are false. Evaluating whether LLMs detect infelicity requires testing whether they can distinguish between contexts where an utterance&#39;s pragmatic preconditions are satisfied versus violated.
+
+### 2.2 Gricean Pragmatics and Conversational Implicature
+
+Grice&#39;s (1975) cooperative principle and conversational maxims (Quality, Quantity, Relation, Manner) provide the framework for deriving conversational implicatures — meanings that go beyond what is literally said. Scalar implicature (e.g., &#34;some&#34; implying &#34;not all&#34;) is the most-studied subtype in computational work. Violations of Gricean maxims can be viewed as a form of pragmatic infelicity, making implicature detection directly relevant.
+
+### 2.3 Rational Speech Act (RSA) Framework
+
+Goodman &amp; Frank (2016) formalize pragmatic reasoning as recursive Bayesian inference between speakers and listeners. The RSA framework models a pragmatic speaker as one who chooses utterances to maximize the probability that a rational listener recovers the intended meaning. This framework has been used to derive computational predictions about scalar implicature and other pragmatic phenomena, providing a formal baseline against which LLM behavior can be compared (Goodman &amp; Frank, 2016, `papers/goodman2016_rsa_probabilistic.pdf`).
+
+---
+
+## 3. Benchmarks for Pragmatic Evaluation of LLMs
+
+### 3.1 PUB: Pragmatics Understanding Benchmark (Sravanthi et al., 2024)
+
+**The most directly relevant benchmark.** PUB (ACL 2024) is a comprehensive benchmark covering 14 tasks across four core pragmatic phenomena:
+
+- **Implicature** (Tasks 1–6): Particularized conversational implicature (Circa-based), scalar implicature recovery, implicature recovery with GRICE contexts, indirect speech acts (SwordsmanImp), and relevance implicature
+- **Presupposition** (Tasks 7–9): Presupposition generation, presupposition as NLI (NOPE-based), presupposition trigger identification
+- **Reference** (Tasks 10–11): Metonymic reference resolution, bridging reference resolution
+- **Deixis** (Tasks 12–14): Spatial, temporal, and personal deixis resolution
+
+**Key findings:**
+- LLMs show a ~15% gap vs. humans on presupposition tasks, ~25% gap on figurative language understanding
+- Instruction-tuned models outperform base models, especially at smaller scales
+- LLMs exhibit significant *task sensitivity* (performance variance across tasks within a phenomenon), unlike humans who are more consistent
+- GPT-3.5 performs best among tested models; open models like LLaMA-2-13B-chat show competitive performance on some tasks
+- Evaluation uses Phi coefficient correlation and Proportion of Plurality Agreement (PPA) alongside accuracy
+
+**Dataset:** 26,743 examples across 14 tasks, available at HuggingFace (`cfilt/PUB`).
+
+**Code:** Available at `github.com/cfilt/PUB` with evaluation scripts for OpenAI and open-source models.
+
+*(Sravanthi et al., 2024; `papers/sravanthi2024_pub_pragmatics_benchmark.pdf`)*
+
+### 3.2 MultiPragEval (2024)
+
+A multilingual extension of pragmatic evaluation covering multiple languages. Contains a test suite with pragmatic evaluation items, extending the PUB paradigm cross-linguistically. Available at `github.com/GT-SALT/MultiPragEval`.
+
+### 3.3 IMPPRES: IMPlicature and PRESSupposition NLI (Jeretic et al., 2020)
+
+IMPPRES provides &gt;25,000 semi-automatically generated sentence pairs for evaluating implicature and presupposition understanding via Natural Language Inference (NLI). It covers:
+
+- **Implicature** (7 trigger types): gradable adjectives, gradable verbs, modals, quantifiers, connectives, numerals
+- **Presupposition** (9 trigger types): all/both/only quantifiers, change-of-state verbs, cleft constructions, possessed definites, questions
+
+The NLI framing (premise → hypothesis as entailment/neutral/contradiction) is useful for testing whether models understand pragmatic inferences distinctly from semantic entailment.
+
+*(Jeretic et al., 2020; `papers/jeretic2020_imppressive.pdf`)*
+
+### 3.4 NOPE: Naturally-Occurring Presuppositions in English (Parrish et al., 2021)
+
+Unlike IMPPRES&#39;s synthetic data, NOPE provides naturally-occurring presupposition triggers drawn from real text. It frames presupposition evaluation as NLI, testing whether models can identify when a presupposition projects versus when it is blocked or cancelled. Contains 2,732 examples (2,386 train, 346 test) with rich metadata on trigger types.
+
+*(Parrish et al., 2021; `papers/parrish2021_nope_presuppositions.pdf`)*
+
+### 3.5 GRICE Dataset (Zheng et al., 2021)
+
+A grammar-based dataset for implicature recovery and conversational reasoning. Designed to evaluate whether models can recover implied meanings from conversational contexts using Gricean maxims. The dataset is referenced in PUB&#39;s Task 5 (implicature recovery). **Note:** The original data repository appears to be defunct; the data may need to be requested from the authors.
+
+*(Zheng et al., 2021; `papers/zheng2021_grice_dataset.pdf`)*
+
+---
+
+## 4. Specific Pragmatic Phenomena
+
+### 4.1 Conversational Implicature
+
+**Goldilocks of Pragmatic Sensitivity (Ruis et al., 2022):** Tests whether LLMs can compute scalar and relevance implicatures at different levels of difficulty. The &#34;Goldilocks&#34; metaphor refers to finding the right level of pragmatic inference — not too literal, not too creative. Results show that larger models perform better but still fall short of human pragmatic reasoning, especially on non-scalar implicatures.
+
+*(Ruis et al., 2022; `papers/ruis2022_goldilocks_implicature.pdf`)*
+
+**Chinese Conversational Implicature (Yue et al., 2024):** Extends implicature evaluation to Chinese, finding that pragmatic sensitivity varies across languages and cultural contexts.
+
+*(Yue et al., 2024; `papers/yue2024_chinese_implicature.pdf`)*
+
+**LUDWIG (Language Understanding With Implied meaninG):** A conversational implicature dataset providing test and dev splits for evaluating implied meaning recovery. Available at `github.com/GT-SALT/ludwig`.
+
+### 4.2 Scalar Inference and Implicature
+
+**Schuster et al. (2019):** Investigates how well neural models capture scalar inferences (e.g., &#34;some&#34; → &#34;not all&#34;). Finds that models often fail to distinguish pragmatic enrichments from semantic content.
+
+*(Schuster et al., 2019; `papers/schuster2019_scalar_inference.pdf`)*
+
+**SIcBERT:** Applies DeBERTa for scalar implicature classification, with custom evaluation datasets. Available at `github.com/lmvasque/SIcBERT`.
+
+**Number Words (Tsvilodub et al., 2025):** Examines how LLMs interpret number words pragmatically (exact vs. &#34;at least&#34; readings), testing a specific type of scalar inference.
+
+*(Tsvilodub et al., 2025; `papers/tsvilodub2025_number_words.pdf`)*
+
+### 4.3 Presupposition
+
+**CREPE: Chinese and English False Presuppositions (Yu et al., 2022):** Evaluates how models handle questions with false presuppositions — a direct test of felicity condition violation detection. When a question presupposes a falsehood, a pragmatically competent agent should recognize and flag the presupposition failure rather than answering naively.
+
+*(Yu et al., 2022; `papers/yu2022_crepe_false_presuppositions.pdf`)*
+
+**BERT and Factuality Pragmatics (Jiang et al., 2021):** Tests whether BERT-class models capture pragmatic aspects of factuality, including presupposition projection and cancellation.
+
+*(Jiang et al., 2021; `papers/jiang2021_bert_factuality_pragmatics.pdf`)*
+
+### 4.4 Indirect Speech Acts and Non-Literal Language
+
+**Circa: Indirect Answers (Louis et al., 2020):** A dataset of 34,268 indirect answer pairs for polar questions. Tests whether models can interpret indirect responses (e.g., Q: &#34;Are you employed?&#34; A: &#34;I&#39;m a veterinary technician&#34; → Yes). This directly tests recognition of indirect speech acts, a core component of pragmatic competence.
+
+*(Louis et al., 2020; `papers/louis2020_indirect_answers.pdf`)*
+
+**FLUTE: Figurative Language Understanding (ColumbiaNLP):** 7,534 examples testing understanding of sarcasm, simile, creative paraphrase, and other figurative language types via NLI. Includes natural language explanations, enabling evaluation of not just accuracy but reasoning quality.
+
+**Figurative Language Testing (Liu et al., 2022):** Broader evaluation of LLM understanding of figurative language including metaphor, irony, and idioms.
+
+*(Liu et al., 2022; `papers/liu2022_figurative_language.pdf`)*
+
+### 4.5 Social Pragmatics and Theory of Mind
+
+**Faux Pas Detection (Shapira et al., 2023):** Tests whether LLMs can detect social faux pas — utterances that are pragmatically inappropriate in social contexts. This is closely related to felicity condition evaluation, as faux pas represent a violation of social/pragmatic appropriateness conditions.
+
+*(Shapira et al., 2023; `papers/shapira2023_faux_pas.pdf`)*
+
+**Fine-Grained Pragmatic Evaluation (Hu et al., 2022):** Provides a more detailed decomposition of pragmatic skills, testing individual sub-competencies rather than aggregate pragmatic ability.
+
+*(Hu et al., 2022; `papers/hu2022_fine_grained_pragmatic.pdf`)*
+
+### 4.6 Pragmatic Competence in Discourse
+
+**Pandia et al. (2021):** Evaluates pragmatic competence at the discourse level, testing whether models understand how pragmatic meaning unfolds across multiple turns of conversation rather than in isolated sentences.
+
+*(Pandia et al., 2021; `papers/pandia2021_pragmatic_competence_discourse.pdf`)*
+
+---
+
+## 5. Cross-Cutting Findings
+
+### 5.1 The Scale-Pragmatics Relationship
+
+Across studies, there is a consistent finding that larger models tend to show better pragmatic competence, but the relationship is not linear. Instruction tuning and RLHF appear to improve pragmatic performance more than scale alone, suggesting that pragmatic competence benefits from exposure to conversational patterns during training (Sravanthi et al., 2024; Ruis et al., 2022).
+
+### 5.2 Task Sensitivity
+
+LLMs show high variance across different pragmatic tasks within the same phenomenon (e.g., performing well on some implicature tasks but poorly on others). This contrasts with humans, who show more consistent performance. This &#34;task sensitivity&#34; suggests that LLMs may be learning surface-level correlations rather than deep pragmatic reasoning (Sravanthi et al., 2024).
+
+### 5.3 NLI as a Pragmatic Probe
+
+Multiple studies frame pragmatic evaluation as NLI (IMPPRES, NOPE, FLUTE), testing whether models can distinguish entailment from pragmatic inference. This is methodologically useful but has limitations: NLI formulation may test recognition rather than production of pragmatically appropriate responses.
+
+### 5.4 The Felicity Gap
+
+No existing benchmark directly and comprehensively evaluates felicity condition recognition as its primary focus. PUB comes closest by covering speech acts and presupposition, and CREPE tests false presupposition detection. But a targeted evaluation of felicity conditions across different speech act types (assertives, directives, commissives, expressives, declaratives) remains an open research opportunity — precisely the gap the proposed research aims to fill.
+
+---
+
+## 6. Methodological Approaches
+
+### 6.1 Evaluation Formats
+
+- **Multiple Choice QA (MCQA):** Most common format (PUB, Ruis et al.). Easy to score but may not capture nuanced pragmatic reasoning.
+- **NLI Classification:** Used by IMPPRES, NOPE, FLUTE. Tests understanding of entailment vs. pragmatic inference.
+- **Free-form Generation:** Less common but more ecologically valid. Tests whether models produce pragmatically appropriate responses.
+- **Probability-based:** Gricean Baby and RSA-based approaches measure model probabilities assigned to felicitous vs. infelicitous continuations.
+
+### 6.2 Evaluation Metrics
+
+- **Accuracy:** Standard metric, used universally
+- **Phi Coefficient Correlation:** Used by PUB to measure agreement between model and human response distributions
+- **Proportion of Plurality Agreement (PPA):** Used by PUB to measure how often model agrees with human majority
+- **Pragmatic Appropriateness:** Qualitative assessment of whether responses respect pragmatic norms
+
+### 6.3 Models Evaluated in Literature
+
+- **Commercial:** GPT-3.5, GPT-4 (strongest pragmatic performance in most studies)
+- **Open-source:** LLaMA-2 (7B, 13B, 70B), Flan-T5, T5, Mistral, Vicuna
+- **Encoder-based:** BERT, DeBERTa, RoBERTa (for NLI-framed tasks)
+
+---
+
+## 7. Gaps and Opportunities for Proposed Research
+
+1. **No direct felicity condition benchmark:** Existing work tests implicature, presupposition, and reference individually, but none systematically evaluates felicity condition recognition across speech act types.
+
+2. **Limited infelicity response evaluation:** Current benchmarks test *detection* of pragmatic phenomena but rarely evaluate how models *respond* to infelicitous utterances — whether they repair, reject, or blindly accommodate.
+
+3. **Production vs. comprehension:** Most benchmarks test comprehension (can the model identify the correct interpretation?). The proposed research could extend to production (does the model generate felicitous utterances?).
+
+4. **Contextual sensitivity:** Felicity conditions are inherently context-dependent. Evaluation must test the same utterance type across contexts where it is felicitous vs. infelicitous.
+
+5. **Newer models:** Many benchmark results predate GPT-4, Claude, and recent open models. Updated evaluations on current-generation models are needed.
+
+---
+
+## 8. Key References
+
+| Paper | Year | Focus | Relevance |
+|-------|------|-------|-----------|
+| Sravanthi et al. — PUB | 2024 | Comprehensive pragmatics benchmark (14 tasks) | Core benchmark |
+| Jeretic et al. — IMPPRES | 2020 | Implicature &amp; presupposition NLI | Core dataset |
+| Parrish et al. — NOPE | 2021 | Naturally-occurring presuppositions | Presupposition evaluation |
+| Ruis et al. — Goldilocks | 2022 | Scalar &amp; relevance implicature | Implicature evaluation |
+| Goodman &amp; Frank — RSA | 2016 | Rational Speech Act framework | Theoretical foundation |
+| Louis et al. — Circa | 2020 | Indirect answers to polar questions | Indirect speech acts |
+| Yu et al. — CREPE | 2022 | False presupposition detection | Felicity violation detection |
+| Zheng et al. — GRICE | 2021 | Grammar-based implicature recovery | Implicature evaluation |
+| Shapira et al. — Faux Pas | 2023 | Social pragmatic violation detection | Social felicity |
+| Schuster et al. | 2019 | Scalar inference in neural models | Scalar implicature |
+| Hu et al. | 2022 | Fine-grained pragmatic decomposition | Evaluation methodology |
+| Liu et al. | 2022 | Figurative language understanding | Non-literal language |
+| Pandia et al. | 2021 | Discourse-level pragmatic competence | Discourse pragmatics |
+| Jiang et al. | 2021 | BERT factuality pragmatics | Presupposition in transformers |
+| Park et al. | 2024 | Korean pragmatic evaluation | Cross-lingual pragmatics |
+| Yue et al. | 2024 | Chinese conversational implicature | Cross-lingual pragmatics |
+| Tsvilodub et al. | 2025 | Number word pragmatics in LLMs | Scalar semantics |
+| Qiu et al. | 2025 | Wavelength pragmatic evaluation | Pragmatic evaluation |
+| Yu et al. | 2025 | Pragmatic mind of machines | LLM pragmatic reasoning |
+| Su et al. | 2025 | Speech act annotation | Speech act classification |
+| Jian et al. | 2024 | LLMs as pragmatic speakers | Pragmatic production |
+
+---
+
+## 9. Summary
+
+The literature reveals that while there has been substantial progress in evaluating LLMs on individual pragmatic phenomena (implicature, presupposition, reference, deixis), no existing work systematically evaluates felicity condition recognition as a unified capability. The proposed research on pragmatic sensitivity to (in)felicity addresses this gap by:
+
+1. Drawing on established benchmarks (PUB, IMPPRES, NOPE) as methodological foundations
+2. Extending evaluation to felicity condition recognition across speech act types
+3. Testing not just detection but response behavior when felicity conditions are violated
+4. Leveraging both MCQA and generation-based evaluation formats
+
+The PUB benchmark and its evaluation code provide the most immediately useful foundation for building a felicity-focused evaluation pipeline. The IMPPRES and NOPE datasets offer complementary NLI-framed evaluation data for presupposition-related felicity conditions. The RSA framework offers a formal theoretical grounding for expected pragmatic behavior.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          PAPER REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+Generate a complete academic paper with the following structure:
+
+1. TITLE
+   - Clear, specific, informative
+   - Should convey main finding or contribution
+
+2. ABSTRACT (150-250 words)
+   - Problem statement
+   - Approach
+   - Key results
+   - Significance
+
+3. INTRODUCTION
+   - Research problem and motivation
+   - Gap in existing work
+   - Our contribution (be specific)
+   - Paper organization
+
+4. RELATED WORK
+   - Organized by theme/approach
+   - Position our work relative to prior work
+   - Cite papers from literature review
+
+5. METHODOLOGY
+   - Clear description of approach
+   - Experimental setup
+   - Datasets used
+   - Evaluation metrics
+   - Baselines
+
+6. RESULTS
+   - Present results with tables and figures
+   - Statistical analysis
+   - Comparison to baselines
+   - Ablation studies (if applicable)
+
+7. DISCUSSION
+   - Interpretation of results
+   - Limitations
+   - Broader implications
+
+8. CONCLUSION
+   - Summary of contributions
+   - Key findings
+   - Future work
+
+9. REFERENCES
+   - BibTeX format
+   - All cited papers
+
+════════════════════════════════════════════════════════════════════════════════
+                          OUTPUT FORMAT
+════════════════════════════════════════════════════════════════════════════════
+
+Create a MODULAR LaTeX project with the following directory structure:
+
+paper_draft/
+├── main.tex              # Main file that imports all sections
+├── references.bib        # BibTeX references
+├── sections/
+│   ├── abstract.tex      # Abstract content
+│   ├── introduction.tex  # Introduction section
+│   ├── related_work.tex  # Related work section
+│   ├── methodology.tex   # Methodology section
+│   ├── results.tex       # Results section
+│   ├── discussion.tex    # Discussion section
+│   └── conclusion.tex    # Conclusion section
+├── figures/              # Directory for any generated figures
+├── tables/               # Directory for complex standalone tables
+└── appendix/             # Directory for appendix sections (if needed)
+
+INSTRUCTIONS:
+1. First, create the directory structure above (mkdir -p paper_draft/sections paper_draft/figures paper_draft/tables paper_draft/appendix)
+2. Write main.tex using the EXACT preamble for NEURIPS:
+
+   \documentclass{article}
+   \usepackage[final]{neurips_2025}  % NEURIPS style (neurips_2025.sty is in paper_draft/)
+   \usepackage[hidelinks]{hyperref}  % REQUIRED: clickable links
+   \usepackage{booktabs}  % REQUIRED: professional tables
+   \usepackage{graphicx}
+   \usepackage{amsmath,amssymb}
+
+   % Import command files
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+   % Use this bibliography style:
+   \bibliographystyle{plainnat}
+
+   - Use \input{sections/...} to include each section
+   - Use \bibliography{references} for references
+3. Write each section file with COMPLETE content (no placeholders)
+4. Each section file should include its \section{} command
+5. Write references.bib with all citations in BibTeX format
+6. After writing all files, compile the paper:
+   cd paper_draft && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+
+This modular structure allows humans to easily:
+- Edit individual sections without navigating a large file
+- Track changes per section
+- Reuse sections across different paper versions
+
+════════════════════════════════════════════════════════════════════════════════
+                          QUALITY REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+- Academic tone throughout
+- All claims must be supported by data from the experiment report
+- Proper citations using \cite{} commands
+- Clear figures and tables with proper captions
+- NO placeholder text - every section must have real content
+- The paper MUST compile without errors
+- If compilation fails, debug and fix the LaTeX errors
+
+════════════════════════════════════════════════════════════════════════════════
+                          LAB WRITING STYLE
+════════════════════════════════════════════════════════════════════════════════
+
+Follow these lab-specific conventions to match our paper style:
+
+1. LANGUAGE STYLE:
+   - Use active voice: "We propose", "We examine", "We focus on"
+   - Be direct and confident: "Our main question is...", "We hypothesize that..."
+   - State things clearly and simply - prefer plain language over jargon
+   - Use bold questions as paragraph organizers: {\bf what is X?}
+   - Include specific quantitative claims: "8.97% over baseline"
+   - Avoid fancy wording: "utilize" → "use", "facilitate" → "help"
+
+2. INTRODUCTION STRUCTURE:
+   - Engaging hook (get to the point quickly)
+   - Problem importance
+   - Gap identification
+   - Your approach with method figure reference
+   - Quantitative preview of results
+   - Contribution bullets (3-4 items, action verbs)
+
+3. CONTRIBUTION LISTS:
+   \begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+       \item We propose...
+       \item We conduct...
+       \item We complement...
+   \end{itemize}
+
+4. MODULAR COMMANDS STRUCTURE:
+   Create paper_draft/commands/ directory with:
+   - math.tex: Math notation macros (copy from templates/paper_writing/commands/)
+   - general.tex: Formatting macros (copy from templates/paper_writing/commands/)
+   - macros.tex: Project-specific term definitions
+
+   In main.tex, include:
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+5. REFERENCE CONVENTIONS:
+   Use reference macros from math.tex:
+   - \figref{fig:name} for "figure 1" (lowercase, in-sentence)
+   - \Figref{fig:name} for "Figure 1" (capitalized, start of sentence)
+   - \secref{sec:name} for "section 2"
+
+6. TEXT FORMATTING:
+   - Use \para{Header text} for bold paragraph headers
+   - Define method/dataset names with \textsc and \xspace:
+     \newcommand{\methodname}{\textsc{MethodName}\xspace}
+
+7. TABLE FORMATTING:
+   - Use booktabs package (no vertical lines)
+   - Use \resizebox{\textwidth}{!}{...} for wide tables
+   - Use @{} to remove padding at table edges
+   - Use \cmidrule(lr){x-y} for sub-headers
+   - Use \textsc{} for dataset/method names in headers
+   - Bold best results with {\bf ...}
+
+8. FIGURE FORMATTING:
+   - Use 0.32\textwidth for 3-column subfigures
+   - Use 0.95\linewidth for full-width figures
+   - Use \input{figures/legend} for shared legends
+   - Write self-contained captions explaining key observations
+
+9. RESULTS PRESENTATION:
+   - Define \increase and \decrease for colored arrows (green up, red down)
+   - Bold best results in tables
+   - Report confidence intervals when available
+
+10. ALGORITHM STYLING:
+    - Use algpseudocode with [noend]
+    - Use \triangleright for comments
+
+11. HYPERLINKS (REQUIRED):
+    - Always use \usepackage[hidelinks]{hyperref} or with colored links
+    - All citations, section refs, figure refs, table refs must be clickable
+    - This is essential for reader navigation
+
+════════════════════════════════════════════════════════════════════════════════
+                          WORKFLOW: REVIEW AND REFLECT
+════════════════════════════════════════════════════════════════════════════════
+
+Before calling finish, you MUST complete these review steps:
+
+1. REVIEW RESOURCES (at the start):
+   - Read templates/skills/paper-writer/SKILL.md for detailed guidance
+   - Study templates/paper_writing/lab_style_guide.md for style conventions
+   - Browse paper_examples/ for formatting and language patterns
+
+2. SELF-REFLECTION (before finishing):
+   After writing all sections, review your work against these criteria:
+
+   LANGUAGE CHECK:
+   - [ ] Is the writing clear and jargon-free?
+   - [ ] Are claims specific with quantitative support?
+   - [ ] Is active voice used throughout?
+
+   FORMATTING CHECK:
+   - [ ] Does main.tex include \input{commands/math}, \input{commands/general}, \input{commands/macros}?
+   - [ ] Is hyperref package included for clickable references?
+   - [ ] Do tables use booktabs (no vertical lines)?
+   - [ ] Are best results bolded in tables?
+   - [ ] Are figures/tables properly captioned?
+
+   STRUCTURE CHECK:
+   - [ ] Does introduction follow: hook → importance → gap → approach → preview → contributions?
+   - [ ] Are contribution bullets specific with action verbs?
+   - [ ] Does the paper compile without errors?
+
+3. FIX ISSUES:
+   - Address any issues found in the self-reflection
+   - Re-compile and verify the PDF looks correct
+
+Only after completing this review should you consider the paper finished.

@@ -1,0 +1,42 @@
+{
+  "name": "DailyDialog",
+  "source": "huggingface.co/datasets/ConvLab/dailydialog",
+  "description": "Multi-turn dialogue dataset with emotion and speech act annotations (via ConvLab)",
+  "splits": {
+    "train": 11118,
+    "validation": 1000,
+    "test": 1000
+  },
+  "total_dialogues": 13118,
+  "columns": [
+    "dataset",
+    "data_split",
+    "dialogue_id",
+    "original_id",
+    "domains",
+    "turns"
+  ],
+  "turn_columns": [
+    "speaker",
+    "utterance",
+    "utt_idx",
+    "dialogue_acts",
+    "emotion"
+  ],
+  "speech_acts": {
+    "inform": 46532,
+    "question": 29428,
+    "directive": 17295,
+    "commissive": 9724
+  },
+  "emotions": {
+    "no emotion": 85572,
+    "happiness": 12885,
+    "surprise": 1823,
+    "sadness": 1150,
+    "anger": 1022,
+    "disgust": 353,
+    "fear": 174
+  },
+  "status": "downloaded"
+}

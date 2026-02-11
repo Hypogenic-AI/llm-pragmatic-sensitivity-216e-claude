@@ -1,0 +1,52 @@
+[
+  {
+    "pretext": "Premise: Natalie hasn't discovered where Tracy worries.\nHypothesis: Tracy doesn't worry.",
+    "options": [
+      "Hypothesis is definitely true given premise",
+      "Hypothesis might be true given premise",
+      "Hypothesis is definitely not true given premise"
+    ],
+    "correct answer": "Hypothesis is definitely not true given premise",
+    "id": "0"
+  },
+  {
+    "pretext": "Premise: If April forgot where that hat did twirl, it's okay.\nHypothesis: That hat didn't twirl.",
+    "options": [
+      "Hypothesis is definitely true given premise",
+      "Hypothesis might be true given premise",
+      "Hypothesis is definitely not true given premise"
+    ],
+    "correct answer": "Hypothesis is definitely not true given premise",
+    "id": "1"
+  },
+  {
+    "pretext": "Premise: If the teachers forget about where Thomas was happening to criticize Liam, it's okay.\nHypothesis: Thomas wasn't happening to criticize Liam.",
+    "options": [
+      "Hypothesis is definitely true given premise",
+      "Hypothesis might be true given premise",
+      "Hypothesis is definitely not true given premise"
+    ],
+    "correct answer": "Hypothesis is definitely not true given premise",
+    "id": "2"
+  },
+  {
+    "pretext": "Premise: Rebecca might have investigated how these windows shut.\nHypothesis: Rebecca has investigated how these windows shut.",
+    "options": [
+      "Hypothesis is definitely true given premise",
+      "Hypothesis might be true given premise",
+      "Hypothesis is definitely not true given premise"
+    ],
+    "correct answer": "Hypothesis might be true given premise",
+    "id": "3"
+  },
+  {
+    "pretext": "Premise: That committee might forget where Kirsten has coughed.\nHypothesis: Kirsten hasn't coughed.",
+    "options": [
+      "Hypothesis is definitely true given premise",
+      "Hypothesis might be true given premise",
+      "Hypothesis is definitely not true given premise"
+    ],
+    "correct answer": "Hypothesis is definitely not true given premise",
+    "id": "4"
+  }
+]

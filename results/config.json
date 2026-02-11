@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "timestamp": "2026-02-11T19:51:00.387168",
+  "models": [
+    {
+      "name": "GPT-4.1",
+      "provider": "openai",
+      "model_id": "gpt-4.1"
+    },
+    {
+      "name": "GPT-4o",
+      "provider": "openai",
+      "model_id": "gpt-4o"
+    },
+    {
+      "name": "GPT-4.1-mini",
+      "provider": "openai",
+      "model_id": "gpt-4.1-mini"
+    },
+    {
+      "name": "Claude-Sonnet-4.5",
+      "provider": "openrouter",
+      "model_id": "anthropic/claude-sonnet-4.5"
+    },
+    {
+      "name": "Gemini-2.5-Pro",
+      "provider": "openrouter",
+      "model_id": "google/gemini-2.5-pro"
+    },
+    {
+      "name": "Gemini-2.5-Flash",
+      "provider": "openrouter",
+      "model_id": "google/gemini-2.5-flash"
+    },
+    {
+      "name": "Llama-4-Maverick",
+      "provider": "openrouter",
+      "model_id": "meta-llama/llama-4-maverick"
+    }
+  ],
+  "judge_model": {
+    "provider": "openai",
+    "model_id": "gpt-4.1"
+  },
+  "python_version": "3.12.8 (main, Dec 19 2024, 14:33:20) [Clang 18.1.8 ]"
+}

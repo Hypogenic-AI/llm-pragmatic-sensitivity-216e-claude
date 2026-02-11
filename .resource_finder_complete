@@ -1,0 +1,19 @@
+# Resource Finder Complete
+# Project: Evaluating LLMs' Pragmatic Sensitivity: The Case of (In)Felicity
+
+## Summary
+- Papers downloaded: 21
+- Datasets collected: 8 (7 downloaded, 1 unavailable)
+- Code repositories cloned: 10
+- Literature review: literature_review.md
+- Resources catalog: resources.md
+
+## Key Deliverables
+- literature_review.md: Comprehensive review covering theoretical foundations, benchmarks, specific phenomena, cross-cutting findings, methodological approaches, and research gaps
+- resources.md: Full catalog of papers, datasets, and code with relevance ratings and recommended starting points
+- papers/README.md: Paper directory documentation
+- datasets/README.md: Dataset documentation with download instructions
+- datasets/.gitignore: Gitignore for large data files
+- code/README.md: Code repository documentation
+
+## Status: COMPLETE

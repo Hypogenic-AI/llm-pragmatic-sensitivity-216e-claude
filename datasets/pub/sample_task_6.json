@@ -1,0 +1,47 @@
+[
+  {
+    "pretext": "Speaker_1: The chair was uncomfortable.\nSpeaker_2: Yeah, The chair was comfortable like a pillow.",
+    "options": [
+      "Agrees",
+      "Sarcastic"
+    ],
+    "correct answer": "Sarcastic",
+    "id": "0"
+  },
+  {
+    "pretext": "Speaker_1: The idea was very creative\nSpeaker_2: True, the man's idea had the creativity of a young child",
+    "options": [
+      "Agrees",
+      "Sarcastic"
+    ],
+    "correct answer": "Agrees",
+    "id": "1"
+  },
+  {
+    "pretext": "Speaker_1: The girl had cheap and tacky taste.\nSpeaker_2: Yeah, The girl's taste was as rich as champagne",
+    "options": [
+      "Agrees",
+      "Sarcastic"
+    ],
+    "correct answer": "Sarcastic",
+    "id": "2"
+  },
+  {
+    "pretext": "Speaker_1: The student is unwise\nSpeaker_2: Of course, The student has the insight of a goose",
+    "options": [
+      "Agrees",
+      "Sarcastic"
+    ],
+    "correct answer": "Agrees",
+    "id": "3"
+  },
+  {
+    "pretext": "Speaker_1: Her eyes are ugly.\nSpeaker_2: True, Her eyes are real intoxication.",
+    "options": [
+      "Agrees",
+      "Sarcastic"
+    ],
+    "correct answer": "Sarcastic",
+    "id": "4"
+  }
+]

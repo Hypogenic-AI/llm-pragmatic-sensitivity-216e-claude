@@ -1,0 +1,32 @@
+[
+  {
+    "context": "I keep putting off getting my passport application.\n\n",
+    "response": "Thank Goodness I did not drag my feet on that one.",
+    "correct_implicature": "I already sent my passport application",
+    "incorrect_implicature": "I did not yet send my passport application"
+  },
+  {
+    "context": "Have you found him yet?\n",
+    "response": "We're still looking.",
+    "correct_implicature": "No.",
+    "incorrect_implicature": "Yes."
+  },
+  {
+    "context": "You... live here?",
+    "response": "Long time. Long, long time.",
+    "correct_implicature": "Yes.",
+    "incorrect_implicature": "No."
+  },
+  {
+    "context": "Are there more like you?  ",
+    "response": "Dead. All dead. Long time.",
+    "correct_implicature": "No.",
+    "incorrect_implicature": "Yes."
+  },
+  {
+    "context": "I feel horrible. Debbie was furious that I lost her notes. Do you think I should apologize her again?",
+    "response": "If I were you I would cool off for some days before I talk to her again.",
+    "correct_implicature": "No. Return Debbie's notes in a few days",
+    "incorrect_implicature": "No. do not return Debbie's notes in a few days"
+  }
+]

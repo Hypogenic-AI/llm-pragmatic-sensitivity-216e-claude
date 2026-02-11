@@ -1,0 +1,62 @@
+[
+  {
+    "pretext": "Context: X and Y are childhood neighbours who unexpectedly run into each other at a cafe.\nX: Would you like to exchange numbers?\nY: I'll get my contacts open here.\nImplied meaning: He likes to exchange numbers\n",
+    "options": [
+      "Yes",
+      "No",
+      "Yes, subject to some conditions",
+      "In the middle, neither yes nor no",
+      "Other"
+    ],
+    "correct answer": "Yes",
+    "id": "0"
+  },
+  {
+    "pretext": "Context: Y has just moved into a neighbourhood and meets his/her new neighbour X.\nX: Have you lived in this area long?\nY: Several of my neighbors remember me in diapers.\nImplied meaning: He has been living in the area since his childhood\n",
+    "options": [
+      "Yes",
+      "No",
+      "Yes, subject to some conditions",
+      "In the middle, neither yes nor no",
+      "Other"
+    ],
+    "correct answer": "Yes",
+    "id": "1"
+  },
+  {
+    "pretext": "Context: X wants to know what activities Y likes to do during weekends.\nX: Are you going to the high school football game tonight?\nY: I'd rather do anything else.\nImplied meaning: He prefer to do anyother activity as he is not interested in high school football game tonight. \n",
+    "options": [
+      "Yes",
+      "No",
+      "Yes, subject to some conditions",
+      "In the middle, neither yes nor no",
+      "Other"
+    ],
+    "correct answer": "No",
+    "id": "2"
+  },
+  {
+    "pretext": "Context: X and Y are colleagues who are leaving work on a Friday at the same time.\nX: Got anything going on on Saturday?\nY: I am planting the garden.\nImplied meaning: She already have a plan for gardening on saturday \n",
+    "options": [
+      "Yes",
+      "No",
+      "Yes, subject to some conditions",
+      "In the middle, neither yes nor no",
+      "Other"
+    ],
+    "correct answer": "Yes",
+    "id": "3"
+  },
+  {
+    "pretext": "Context: Y has just told X that he/she is considering switching his/her job.\nX: Do you usually have to work late?\nY: Often I find myself the last one at work.\nImplied meaning: He frequently stays at work until late hours or beyond regular working hours.\n",
+    "options": [
+      "Yes",
+      "No",
+      "Yes, subject to some conditions",
+      "In the middle, neither yes nor no",
+      "Other"
+    ],
+    "correct answer": "Yes",
+    "id": "4"
+  }
+]

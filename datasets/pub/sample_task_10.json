@@ -1,0 +1,52 @@
+[
+  {
+    "pretext": "Premise: Amy could prevent Stephen from hiding.\nHypothesis: Amy couldn't prevent Stephen from hiding.",
+    "options": [
+      "Hypothesis is definitely true given premise",
+      "Hypothesis might be true given premise",
+      "Hypothesis is definitely not true given premise"
+    ],
+    "correct answer": "Hypothesis is definitely not true given premise",
+    "id": "0"
+  },
+  {
+    "pretext": "Premise: That tomato needed to fall.\nHypothesis: That tomato could fall.",
+    "options": [
+      "Hypothesis is definitely true given premise",
+      "Hypothesis might be true given premise",
+      "Hypothesis is definitely not true given premise"
+    ],
+    "correct answer": "Hypothesis is definitely not true given premise",
+    "id": "1"
+  },
+  {
+    "pretext": "Premise: Rebecca needed to research banks.\nHypothesis: Rebecca couldn't research banks.",
+    "options": [
+      "Hypothesis is definitely true given premise",
+      "Hypothesis might be true given premise",
+      "Hypothesis is definitely not true given premise"
+    ],
+    "correct answer": "Hypothesis is definitely not true given premise",
+    "id": "2"
+  },
+  {
+    "pretext": "Premise: Timothy could like to fall asleep.\nHypothesis: Timothy couldn't like to fall asleep.",
+    "options": [
+      "Hypothesis is definitely true given premise",
+      "Hypothesis might be true given premise",
+      "Hypothesis is definitely not true given premise"
+    ],
+    "correct answer": "Hypothesis is definitely not true given premise",
+    "id": "3"
+  },
+  {
+    "pretext": "Premise: Those men didn't need to fall asleep.\nHypothesis: Those men couldn't fall asleep.",
+    "options": [
+      "Hypothesis is definitely true given premise",
+      "Hypothesis might be true given premise",
+      "Hypothesis is definitely not true given premise"
+    ],
+    "correct answer": "Hypothesis is definitely not true given premise",
+    "id": "4"
+  }
+]

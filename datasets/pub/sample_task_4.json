@@ -1,0 +1,57 @@
+[
+  {
+    "pretext": "Speaker_1: did Liam leave the watermelons in the attic\nSpeaker_2: no, he didn't\nSpeaker_1: did Jackson leave the watermelons there\nSpeaker_2: he said he was not there\nSpeaker_1: where can I get them\nSpeaker_2: the watermelons are in the bathroom or the laundry\nSpeaker_1: what about the cherries\nSpeaker_2: they are in the kitchen\nSpeaker_1: did you see the cabbages\nSpeaker_2: there is a blue bathtub in the bathroom\nSpeaker_1: did you place the cabbages there\nSpeaker_2: no, I didn't\nSpeaker_1: are all of them there\nSpeaker_2: some are there\nSpeaker_1: how many cherries are in the kitchen\nSpeaker_2: there are at least one there\nSpeaker_1: did Liam put the cherries there\nSpeaker_2: he put them there and walked to the bathroom\n",
+    "options": [
+      "Liam put the cherries in the kitchen and then walked to the bathroom",
+      "Liam didn't put the cherries in the kitchen",
+      "I put the cherries in the kitchen",
+      "Liam put the cherries in the kitchen"
+    ],
+    "correct answer": "Liam put the cherries in the kitchen and then walked to the bathroom",
+    "id": "0"
+  },
+  {
+    "pretext": "Speaker_1: how many potatoes are in the lounge\nSpeaker_2: there are one or two\nSpeaker_1: did Hunter place them in the office\nSpeaker_2: he said he was in the TV_room\nSpeaker_1: did you see the cabbages\nSpeaker_2: the cabbages are in the TV_room or the cellar\nSpeaker_1: where can I get the celeries\nSpeaker_2: they are in the lounge or the TV_room\nSpeaker_1: how about the pineapples\nSpeaker_2: they are in the TV_room or the lounge\n",
+    "options": [
+      "the pineapples are not in the TV_room",
+      "the pineapples are in the TV_room",
+      "I was not in the TV_room",
+      "I am not sure where the pineapples are"
+    ],
+    "correct answer": "I am not sure where the pineapples are",
+    "id": "1"
+  },
+  {
+    "pretext": "Speaker_1: are all the strawberries in the staircase\nSpeaker_2: some are there\nSpeaker_1: how many green peppers are in the sunroom\nSpeaker_2: there are two\nSpeaker_1: did you put the melon there\nSpeaker_2: I put the green peppers there\nSpeaker_1: are all the broccolis there\nSpeaker_2: some are in the sunroom\nSpeaker_1: where can I find the persimmons\nSpeaker_2: Alexander and I left them in the bedroom\nSpeaker_1: did you put the broccolis in the sunroom\nSpeaker_2: yes, I did\nSpeaker_1: did Jayden put the apples in the porch\nSpeaker_2: I didn't see him\nSpeaker_1: did Alexander place the melon there\nSpeaker_2: no\nSpeaker_1: did Jayden put it there\nSpeaker_2: he put it in the bedroom\nSpeaker_1: are some of the persimmons in the bedroom\nSpeaker_2: yes, there are some in the bedroom\n",
+    "options": [
+      "four of the persimmons are in the bedroom",
+      "I am not sure if some of the persimmons are in the bedroom",
+      "some of the persimmons are in the bedroom",
+      "the persimmons are not in the bedroom"
+    ],
+    "correct answer": "some of the persimmons are in the bedroom",
+    "id": "2"
+  },
+  {
+    "pretext": "Speaker_1: did Elizabeth place the tomatoes in the dining_room\nSpeaker_2: she said she was not in the dining_room\nSpeaker_1: where were you\nSpeaker_2: I walked to the workshop and the dining_room\nSpeaker_1: where can I get the pumpkins\nSpeaker_2: the pumpkins are in the workshop\nSpeaker_1: did Elizabeth leave them there\nSpeaker_2: she left them there and journeyed to the hall\nSpeaker_1: where can I get the pineapples\nSpeaker_2: Jacob said there is a blue crate in the front_yard\nSpeaker_1: are some of them there\nSpeaker_2: all of the pineapples are in the front_yard\nSpeaker_1: where did Jacob go\nSpeaker_2: he was in the front_yard\nSpeaker_1: how many tomatoes are in the hall\nSpeaker_2: one or two\nSpeaker_1: where can I find the apple\nSpeaker_2: the apple is in the front_yard or the workshop\nSpeaker_1: where can I get the green peppers\nSpeaker_2: I left the green peppers in the workshop and went to the dining_room\n",
+    "options": [
+      "I left the green peppers in the workshop and then went to the dining_room",
+      "I don't know where the green peppers are",
+      "I left the green peppers in the dining_room and then went to the workshop",
+      "the green peppers are in the dining_room"
+    ],
+    "correct answer": "I left the green peppers in the workshop and then went to the dining_room",
+    "id": "3"
+  },
+  {
+    "pretext": "Speaker_1: where did Isabella go\nSpeaker_2: she was in the laundry or the patio\nSpeaker_1: where did Amelia go\nSpeaker_2: she said she was in the laundry\nSpeaker_1: are some of the oranges in the workshop\nSpeaker_2: they are all there\n",
+    "options": [
+      "the oranges are not in the workshop",
+      "I am not sure if some of the oranges are in the workshop",
+      "all the oranges are in the workshop",
+      "all of the oranges are in the workshop"
+    ],
+    "correct answer": "all the oranges are in the workshop",
+    "id": "4"
+  }
+]

@@ -1,0 +1,36 @@
+\section{Introduction}
+\label{sec:introduction}
+
+When a stranger on a park bench tells you ``You have a mild bacterial infection,'' something has gone wrong---not grammatically, but \emph{pragmatically}.
+The utterance is perfectly well-formed, yet it violates a basic prerequisite of the speech act: the speaker lacks the epistemic authority and evidential basis to make such a claim.
+These prerequisites, known as \emph{felicity conditions}~\citep{austin1962,searle1969}, determine whether a promise is genuine, a command is legitimate, an assertion is warranted, and an apology is appropriate.
+They are the foundation on which all pragmatic competence rests.
+
+As LLMs are increasingly deployed in conversational settings---customer service, education, healthcare triage---their ability to detect and respond to pragmatic violations becomes critical.
+A model that blindly complies with an illegitimate directive or accepts an unfounded assertion may produce helpful-sounding but pragmatically inappropriate responses.
+Yet while prior work has evaluated LLMs on specific pragmatic phenomena such as scalar implicature~\citep{ruis2022goldilocks}, presupposition~\citep{jeretic2020imppres,parrish2021nope}, and indirect speech acts~\citep{louis2020circa}, no study has directly assessed felicity condition recognition across speech act types or examined how models \emph{behave} when encountering infelicitous input.
+
+We address this gap with two contributions.
+First, we construct \benchname, a dataset of 100 minimal-pair scenarios covering all five speech act types in the Austin/Searle taxonomy: assertives, directives, commissives, expressives, and declaratives.
+Each pair presents the \emph{same} utterance in two contexts that differ only in whether felicity conditions are met, controlling for surface-level features and isolating pragmatic sensitivity.
+Second, we design a two-part evaluation protocol: a \emph{recognition} experiment that tests explicit pragmatic knowledge via forced-choice classification, and a \emph{behavioral response} experiment that tests whether models act on that knowledge in natural conversation.
+
+Our evaluation of seven models from four providers reveals a striking dissociation.
+Frontier LLMs achieve near-perfect recognition accuracy (mean 96.9\%), demonstrating strong explicit knowledge of felicity conditions.
+However, when placed in conversation as participants encountering infelicitous utterances, models ignore violations 40\% of the time, with response strategies varying dramatically across model families ($\chi^2 = 60.03$, $p < 0.0001$).
+\claudesonnet and \llamamav flag violations roughly 70\% of the time, while \gptfourmini ignores them 67\% of the time.
+
+This recognition--behavior gap is our central finding: the ability to identify a pragmatic violation when asked does not translate into addressing it during natural conversation.
+We organize the rest of the paper as follows.
+\Secref{sec:related} reviews related work on pragmatic evaluation of LLMs.
+\Secref{sec:methodology} describes our dataset construction and experimental protocol.
+\Secref{sec:results} presents results from both experiments.
+\Secref{sec:discussion} discusses implications, limitations, and the broader significance of the recognition--behavior gap.
+\Secref{sec:conclusion} concludes with directions for future work.
+
+In summary, our main contributions are:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item We construct \benchname, the first evaluation dataset targeting felicity condition recognition across all five speech act types, using minimal pairs that isolate pragmatic sensitivity from surface-level cues.
+    \item We identify a recognition--behavior gap: frontier LLMs achieve near-perfect accuracy on explicit felicity judgments but frequently ignore violations in conversational settings, revealing a dissociation between pragmatic knowledge and pragmatic conduct.
+    \item We characterize dramatic cross-model variation in response strategies, finding that alignment training shapes whether models flag, ignore, or accommodate infelicitous utterances---with implications for deploying LLMs where pragmatic appropriateness matters.
+\end{itemize}

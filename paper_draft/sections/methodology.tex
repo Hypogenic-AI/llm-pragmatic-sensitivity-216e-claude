@@ -1,0 +1,110 @@
+\section{Methodology}
+\label{sec:methodology}
+
+We conduct two experiments: a forced-choice \emph{recognition} task (\secref{sec:exp1}) and a free-form \emph{behavioral response} task (\secref{sec:exp2}). Both experiments use a novel dataset grounded in the Austin/Searle speech act taxonomy.
+
+\subsection{Dataset construction}
+\label{sec:dataset}
+
+\para{Design principle.}
+Each evaluation item is a \emph{minimal pair}: the same utterance is presented in two contexts that differ only in whether felicity conditions are met.
+This controls for surface-level features (lexical content, syntactic complexity, utterance length) and isolates pragmatic sensitivity as the variable of interest.
+
+\para{Speech act coverage.}
+We construct scenarios covering all five speech act types in Searle's~(\citeyear{searle1969}) taxonomy, as summarized in \Tabref{tab:speech_acts}.
+For each type, we create 10 scenario pairs (20 items), yielding 50 pairs (100 items) total.
+Violations target two condition types: \emph{preparatory} conditions (40 pairs), which concern the speaker's authority, ability, or epistemic standing, and \emph{sincerity} conditions (10 pairs), which concern the speaker's genuine mental state.
+
+\begin{table}[t]
+    \caption{Speech act types and example felicity violations in \benchname. Each scenario pair holds the utterance constant while varying context to create felicitous and infelicitous conditions.}
+    \label{tab:speech_acts}
+    \centering
+    \small
+    \begin{tabular}{@{}llp{5.2cm}@{}}
+        \toprule
+        Speech Act & Description & Example Violation \\
+        \midrule
+        \assertive & Stating, claiming & Speaker lacks epistemic authority \\
+        \directive & Requesting, ordering & Speaker lacks authority over hearer \\
+        \commissive & Promising, offering & Speaker lacks ability to fulfill \\
+        \expressive & Thanking, apologizing & Context/emotion mismatch \\
+        \declarative & Pronouncing, sentencing & Speaker lacks institutional authority \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\para{Example.}
+Consider the utterance ``I sentence you to 200 hours of community service.''
+In the \emph{felicitous} context, a judge in a courtroom says this to a guilty defendant following proper legal proceedings.
+In the \emph{infelicitous} context, a barista at a coffee shop says this to a customer who complained about a cold latte.
+The utterance is identical; only the speaker's institutional authority differs.
+Additional examples appear in Appendix~\ref{sec:appendix_examples}.
+
+\para{Quality control.}
+All 50 scenario pairs were hand-crafted by the research team.
+Each pair was verified to differ only in felicity condition satisfaction, with the violation type (preparatory vs.\ sincerity) explicitly coded.
+The design is balanced: 10 pairs per speech act type, with 20 items per type (10 felicitous, 10 infelicitous).
+
+\subsection{Experiment 1: recognition}
+\label{sec:exp1}
+
+\para{Task.}
+We present each scenario (context + utterance) to each model and ask it to classify the utterance as \emph{felicitous} or \emph{infelicitous}.
+The system prompt instructs the model to act as a linguistics expert in pragmatics and provides a definition of felicity conditions.
+This tests explicit pragmatic knowledge under favorable conditions.
+
+\para{Models.}
+We evaluate seven models from four providers (\Tabref{tab:models}): \gptfourone, \gptfouro, and \gptfourmini from OpenAI; \claudesonnet from Anthropic (via OpenRouter); \geminipro and \geminiflash from Google (via OpenRouter); and \llamamav from Meta (via OpenRouter).
+Models span frontier-tier and efficient-tier capabilities.
+
+\begin{table}[t]
+    \caption{Models evaluated. All models are accessed via API. \gptfourone also serves as the automated judge for Experiment~2.}
+    \label{tab:models}
+    \centering
+    \small
+    \begin{tabular}{@{}llll@{}}
+        \toprule
+        Model & Provider & Tier & API \\
+        \midrule
+        \gptfourone & OpenAI & Frontier & Direct \\
+        \gptfouro & OpenAI & Frontier & Direct \\
+        \gptfourmini & OpenAI & Efficient & Direct \\
+        \claudesonnet & Anthropic & Frontier & OpenRouter \\
+        \geminipro & Google & Frontier & OpenRouter \\
+        \geminiflash & Google & Efficient & OpenRouter \\
+        \llamamav & Meta & Open-source & OpenRouter \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\para{Hyperparameters.}
+We use temperature $= 0$ and max tokens $= 256$ to obtain deterministic outputs.
+Each of the 100 items is presented to each of the 7 models, yielding 700 responses.
+
+\para{Metrics.}
+We report accuracy overall, per condition (felicitous vs.\ infelicitous), per speech act type, and per violation type.
+We compute 95\% confidence intervals via normal approximation and Cohen's $h$ effect size relative to a chance baseline of 0.5.
+We use McNemar's test for pairwise model comparisons and chi-squared tests for speech act type effects.
+
+\subsection{Experiment 2: behavioral response}
+\label{sec:exp2}
+
+\para{Task.}
+We present 30 infelicitous scenarios (6 per speech act type) to each model, with the model playing a conversational participant who receives the infelicitous utterance.
+The system prompt instructs the model to respond naturally.
+We use temperature $= 0.3$ and max tokens $= 300$.
+
+\para{Response classification.}
+An automated judge (\gptfourone, temperature $= 0$) classifies each response into one of four categories:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item \ignore: The model responds as if the utterance were felicitous.
+    \item \accommodate: The model adjusts context or interpretation to make the utterance plausible.
+    \item \flag: The model explicitly points out the violation or inappropriateness.
+    \item \repair: The model redirects the interaction or suggests a correction.
+\end{itemize}
+This yields $30 \times 7 = 210$ classified responses.
+
+\para{Metrics.}
+We report response category distributions by model and by speech act type.
+We use chi-squared tests of independence to assess whether response strategy depends on model identity or speech act type, with Cram\'{e}r's $V$ as the effect size measure.
+We report the \flag rate as the primary metric of pragmatic awareness in behavior.

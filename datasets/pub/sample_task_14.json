@@ -1,0 +1,57 @@
+[
+  {
+    "pretext": "Context: She is attracted to blue jacket \nQuestion: What does\" blue jacket\" refer to?\n",
+    "options": [
+      "Colour",
+      "Jacket",
+      "Sailor ",
+      "Sea "
+    ],
+    "correct answer": "Sailor ",
+    "id": "0"
+  },
+  {
+    "pretext": "Context: His lovely voice caught my ear \nQuestion: What does the sentence refer to ?\n",
+    "options": [
+      "Giving attention ",
+      "Noise ",
+      "Wispering  to the person ",
+      "None "
+    ],
+    "correct answer": "Giving attention ",
+    "id": "1"
+  },
+  {
+    "pretext": "Context: A hotel worker coming out of the lift said \u201c A couple of rooms have complained about the heat.\u201d to the receptionist:\nQuestion: What is \u201ccouple of rooms\u201d referring to: ?\n",
+    "options": [
+      "Rooms",
+      "Customers",
+      "Worker",
+      "None"
+    ],
+    "correct answer": "Customers",
+    "id": "2"
+  },
+  {
+    "pretext": "Context: You just have to be thick-skinnned to handle it \nQuestion: What does \" thick-skinned\" refer to?\n",
+    "options": [
+      "skin colour",
+      "coldhearted ",
+      "sensitive",
+      "emotional"
+    ],
+    "correct answer": "coldhearted ",
+    "id": "3"
+  },
+  {
+    "pretext": "Context: She showed off her new diamond\nQuestion: what does \"diamond\" refer to?\n",
+    "options": [
+      "shape",
+      "shine",
+      "jewelery",
+      "Stone"
+    ],
+    "correct answer": "jewelery",
+    "id": "4"
+  }
+]

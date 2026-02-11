@@ -1,0 +1,77 @@
+{
+  "name": "IMPPRES (IMPlicature and PRESSupposition NLI)",
+  "authors": "Jeretic et al. (2020)",
+  "description": "NLI dataset for testing implicature and presupposition understanding",
+  "source": "github.com/facebookresearch/Imppres",
+  "files": [
+    {
+      "path": "datasets/imppres/repo/results/presupposition_results_summary.csv",
+      "size": 143889
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/implicature/gradable_adjective.jsonl",
+      "size": 310848
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/implicature/gradable_verb.jsonl",
+      "size": 337878
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/implicature/modals.jsonl",
+      "size": 335736
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/implicature/quantifiers.jsonl",
+      "size": 333990
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/implicature/connectives.jsonl",
+      "size": 379044
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/implicature/numerals_2_3.jsonl",
+      "size": 344460
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/implicature/numerals_10_100.jsonl",
+      "size": 364296
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/presupposition/all_n_presupposition.jsonl",
+      "size": 603170
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/presupposition/possessed_definites_uniqueness.jsonl",
+      "size": 604081
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/presupposition/both_presupposition.jsonl",
+      "size": 577470
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/presupposition/cleft_uniqueness.jsonl",
+      "size": 533457
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/presupposition/question_presupposition.jsonl",
+      "size": 541905
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/presupposition/only_presupposition.jsonl",
+      "size": 493696
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/presupposition/possessed_definites_existence.jsonl",
+      "size": 507012
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/presupposition/cleft_existence.jsonl",
+      "size": 507916
+    },
+    {
+      "path": "datasets/imppres/repo/dataset/presupposition/change_of_state.jsonl",
+      "size": 453305
+    }
+  ],
+  "status": "downloaded"
+}

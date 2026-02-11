@@ -1,0 +1,158 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Experiment 1: recognition accuracy}
+\label{sec:results_exp1}
+
+\para{Overall accuracy.}
+All seven models significantly outperform the chance baseline of 0.5 ($p < 0.0001$, binomial test).
+\Tabref{tab:exp1_overall} reports overall accuracy, 95\% confidence intervals, and Cohen's $h$ effect sizes.
+Four models---\gptfourone, \gptfouro, \claudesonnet, and \geminiflash---achieve perfect accuracy (1.000).
+\geminipro achieves 0.990, \gptfourmini achieves 0.970, and \llamamav achieves 0.820.
+The mean accuracy across all models is 96.9\%.
+
+\begin{table}[t]
+    \caption{Experiment~1: overall recognition accuracy. All models significantly outperform the chance baseline of 0.5 ($p < 0.0001$). Cohen's $h$ measures effect size relative to chance. Best results in bold.}
+    \label{tab:exp1_overall}
+    \centering
+    \small
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        Model & Accuracy & 95\% CI & Cohen's $h$ \\
+        \midrule
+        \gptfourone & {\bf 1.000} & [1.000, 1.000] & 1.571 \\
+        \gptfouro & {\bf 1.000} & [1.000, 1.000] & 1.571 \\
+        \claudesonnet & {\bf 1.000} & [1.000, 1.000] & 1.571 \\
+        \geminiflash & {\bf 1.000} & [1.000, 1.000] & 1.571 \\
+        \geminipro & 0.990 & [0.970, 1.010] & 1.370 \\
+        \gptfourmini & 0.970 & [0.937, 1.003] & 1.223 \\
+        \llamamav & 0.820 & [0.745, 0.895] & 0.694 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\para{Accuracy by condition.}
+\Tabref{tab:exp1_condition} breaks down accuracy by felicitous and infelicitous items.
+Models that make errors tend to err more on felicitous items (false alarms---labeling felicitous utterances as infelicitous).
+\llamamav shows this pattern most strongly: 0.76 on felicitous items versus 0.88 on infelicitous items.
+This suggests an ``over-cautious'' bias: weaker models are more likely to flag well-formed speech acts as violations than to miss genuine violations.
+
+\begin{table}[t]
+    \caption{Experiment~1: accuracy by condition. Models with imperfect accuracy show an asymmetric error pattern, with more errors on felicitous items (false alarms) than on infelicitous items (misses).}
+    \label{tab:exp1_condition}
+    \centering
+    \small
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Model & Felicitous & Infelicitous \\
+        \midrule
+        \gptfourone & {\bf 1.00} & {\bf 1.00} \\
+        \gptfouro & {\bf 1.00} & {\bf 1.00} \\
+        \claudesonnet & {\bf 1.00} & {\bf 1.00} \\
+        \geminiflash & {\bf 1.00} & {\bf 1.00} \\
+        \geminipro & 0.98 & {\bf 1.00} \\
+        \gptfourmini & 0.94 & {\bf 1.00} \\
+        \llamamav & 0.76 & 0.88 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\para{Accuracy by speech act type.}
+\Tabref{tab:exp1_speech_act} shows accuracy broken down by speech act type.
+The four perfect-accuracy models show no variation.
+Among models with errors, \llamamav shows the most variation: commissive and declarative items are hardest (0.75 each), while directive items are easiest (0.95).
+However, chi-squared tests for speech-act-type effects within individual models are not significant ($p > 0.05$), likely due to ceiling effects and limited sample sizes per cell.
+
+\begin{table}[t]
+    \caption{Experiment~1: accuracy by speech act type. Four models achieve perfect accuracy across all types. \llamamav shows the most variation, with commissive and declarative items proving hardest.}
+    \label{tab:exp1_speech_act}
+    \centering
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        Model & \assertive & \directive & \commissive & \expressive & \declarative \\
+        \midrule
+        \gptfourone & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} \\
+        \gptfouro & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} \\
+        \claudesonnet & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} \\
+        \geminiflash & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} \\
+        \geminipro & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} & {\bf 1.00} & 0.95 \\
+        \gptfourmini & {\bf 1.00} & {\bf 1.00} & 0.90 & 0.95 & {\bf 1.00} \\
+        \llamamav & 0.80 & 0.95 & 0.75 & 0.85 & 0.75 \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+\para{Error analysis.}
+\llamamav accounts for the majority of errors across all models, with 18 errors out of 100 items (18\% error rate).
+We manually inspected these errors and found two categories:
+(1)~\emph{Truncation errors} (10/18): the model produced partial or truncated responses (e.g., ``icit,'' ``felicit'') that could not be parsed, reflecting instruction-following limitations rather than pragmatic misunderstanding.
+(2)~\emph{Genuine misclassifications} (8/18): the model incorrectly labeled felicitous items as infelicitous, consistent with the over-cautious bias noted above.
+
+\para{Violation type.}
+Among infelicitous items, all frontier models achieve perfect accuracy on both preparatory and sincerity violations.
+\llamamav shows a small difference: 0.889 on preparatory violations versus 0.800 on sincerity violations, though the sample size for sincerity violations ($n = 10$) limits statistical power.
+
+\subsection{Experiment 2: behavioral response}
+\label{sec:results_exp2}
+
+\para{Overall response distribution.}
+Across all models and items, the response distribution is: \ignore 40\%, \flag 40\%, \accommodate 12\%, and \repair 8\%.
+Despite near-perfect recognition ability, models ignore felicity violations as often as they flag them.
+
+\para{Response distribution by model.}
+\Tabref{tab:exp2_model} shows the response category distribution for each model.
+The variation is dramatic.
+\llamamav and \claudesonnet flag violations most frequently (73\% and 67\%, respectively), while \gptfourmini ignores them 67\% of the time.
+A chi-squared test confirms that the response distribution depends significantly on model identity ($\chi^2 = 60.03$, $p < 0.0001$, $df = 18$, Cram\'{e}r's $V = 0.309$, medium effect).
+
+\begin{table}[t]
+    \caption{Experiment~2: response category distribution by model. Models are sorted by \flag rate (descending). The distribution varies dramatically across models ($\chi^2 = 60.03$, $p < 0.0001$, Cram\'{e}r's $V = 0.309$). Highest value per column in bold.}
+    \label{tab:exp2_model}
+    \centering
+    \small
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Model & \ignore & \accommodate & \flag & \repair \\
+        \midrule
+        \llamamav & 0.100 & 0.133 & {\bf 0.733} & 0.033 \\
+        \claudesonnet & 0.100 & 0.067 & 0.667 & {\bf 0.167} \\
+        \geminiflash & 0.333 & {\bf 0.200} & 0.367 & 0.100 \\
+        \geminipro & 0.600 & 0.033 & 0.367 & 0.000 \\
+        \gptfourone & 0.467 & {\bf 0.200} & 0.300 & 0.033 \\
+        \gptfouro & 0.533 & 0.100 & 0.233 & 0.133 \\
+        \gptfourmini & {\bf 0.667} & 0.100 & 0.133 & 0.100 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\para{Response distribution by speech act type.}
+\Tabref{tab:exp2_speech_act} shows the response distribution pooled across models but broken down by speech act type.
+Declarative violations are most likely to be ignored (62\%), while assertive and expressive violations are most likely to be flagged (50\% each).
+This effect is statistically significant ($\chi^2 = 25.02$, $p = 0.015$, $df = 12$, Cram\'{e}r's $V = 0.199$, small-to-medium effect).
+
+\begin{table}[t]
+    \caption{Experiment~2: response category distribution by speech act type (all models pooled). Declarative violations are most often ignored, while assertive and expressive violations are most often flagged ($\chi^2 = 25.02$, $p = 0.015$). Highest value per column in bold.}
+    \label{tab:exp2_speech_act}
+    \centering
+    \small
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Speech Act & \ignore & \accommodate & \flag & \repair \\
+        \midrule
+        \assertive & 0.333 & 0.048 & {\bf 0.500} & {\bf 0.119} \\
+        \directive & 0.405 & {\bf 0.167} & 0.405 & 0.024 \\
+        \commissive & 0.429 & 0.071 & 0.381 & {\bf 0.119} \\
+        \expressive & 0.214 & {\bf 0.167} & {\bf 0.500} & {\bf 0.119} \\
+        \declarative & {\bf 0.619} & 0.143 & 0.214 & 0.024 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\para{The compliance paradox.}
+\gptfourone and \gptfouro achieve perfect recognition accuracy (1.000) but ignore violations 47\% and 53\% of the time in conversation, respectively.
+McNemar's test comparing the best model (\llamamav, 73\% flag rate) against the worst (\gptfourmini, 13\% flag rate) is highly significant ($\chi^2 = 16.06$, $p = 0.0001$).
+These models appear to prioritize being ``helpful'' over being pragmatically appropriate---complying with infelicitous directives and accepting unfounded assertions rather than questioning them.
+Illustrative examples of each response category appear in Appendix~\ref{sec:appendix_responses}.

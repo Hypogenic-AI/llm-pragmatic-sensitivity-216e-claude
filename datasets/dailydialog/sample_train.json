@@ -1,0 +1,392 @@
+[
+  {
+    "dataset": "dailydialog",
+    "data_split": "train",
+    "dialogue_id": "dailydialog-train-0",
+    "original_id": "train-0",
+    "domains": [
+      "Attitude & Emotion"
+    ],
+    "turns": [
+      {
+        "speaker": "user",
+        "utterance": "Say, Jim, how about going for a few beers after dinner?",
+        "utt_idx": 0,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "directive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "You know that is tempting but is really not good for our fitness.",
+        "utt_idx": 1,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "commissive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "What do you mean? It will help us to relax.",
+        "utt_idx": 2,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "Do you really think so? I don't. It will just make us fat and act silly. Remember last time?",
+        "utt_idx": 3,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "I guess you are right. But what shall we do? I don't feel like sitting at home.",
+        "utt_idx": 4,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "I suggest a walk over to the gym where we can play singsong and meet some of our friends.",
+        "utt_idx": 5,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "directive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "That's a good idea. I hear Mary and Sally often go there to play pingpong. Perhaps we can make a foursome with them.",
+        "utt_idx": 6,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "commissive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "happiness"
+      },
+      {
+        "speaker": "system",
+        "utterance": "Sounds great to me! If they are willing, we could ask them to go dancing with us. That is excellent exercise and fun, too.",
+        "utt_idx": 7,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "happiness"
+      },
+      {
+        "speaker": "user",
+        "utterance": "Good. Let' s go now.",
+        "utt_idx": 8,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "directive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "happiness"
+      },
+      {
+        "speaker": "system",
+        "utterance": "All right.",
+        "utt_idx": 9,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "commissive",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "happiness"
+      }
+    ]
+  },
+  {
+    "dataset": "dailydialog",
+    "data_split": "train",
+    "dialogue_id": "dailydialog-train-1",
+    "original_id": "train-1",
+    "domains": [
+      "Relationship"
+    ],
+    "turns": [
+      {
+        "speaker": "user",
+        "utterance": "Can you do push-ups?",
+        "utt_idx": 0,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "Of course I can. It's a piece of cake! Believe it or not, I can do 30 push-ups a minute.",
+        "utt_idx": 1,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "Really? I think that's impossible!",
+        "utt_idx": 2,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "surprise"
+      },
+      {
+        "speaker": "system",
+        "utterance": "You mean 30 push-ups?",
+        "utt_idx": 3,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "Yeah!",
+        "utt_idx": 4,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "It's easy. If you do exercise everyday, you can make it, too.",
+        "utt_idx": 5,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      }
+    ]
+  },
+  {
+    "dataset": "dailydialog",
+    "data_split": "train",
+    "dialogue_id": "dailydialog-train-2",
+    "original_id": "train-2",
+    "domains": [
+      "Relationship"
+    ],
+    "turns": [
+      {
+        "speaker": "user",
+        "utterance": "Can you study with the radio on?",
+        "utt_idx": 0,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "No, I listen to background music.",
+        "utt_idx": 1,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "What is the difference?",
+        "utt_idx": 2,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "question",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "system",
+        "utterance": "The radio has too many comerials.",
+        "utt_idx": 3,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      },
+      {
+        "speaker": "user",
+        "utterance": "That's true, but then you have to buy a record player.",
+        "utt_idx": 4,
+        "dialogue_acts": {
+          "binary": [
+            {
+              "intent": "inform",
+              "domain": "",
+              "slot": ""
+            }
+          ],
+          "categorical": [],
+          "non-categorical": []
+        },
+        "emotion": "no emotion"
+      }
+    ]
+  }
+]

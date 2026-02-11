@@ -1,0 +1,35 @@
+\section{Related work}
+\label{sec:related}
+
+\para{Speech act theory and felicity conditions.}
+Austin's~(\citeyear{austin1962}) speech act theory and Searle's~(\citeyear{searle1969}) systematization establish that utterances perform actions (asserting, promising, ordering) subject to felicity conditions---contextual prerequisites that must be met for the act to succeed.
+Searle classifies speech acts into five types (assertives, directives, commissives, expressives, declaratives), each with characteristic preparatory, sincerity, and essential conditions.
+Our work operationalizes this taxonomy as an evaluation framework for LLMs, testing whether models recognize when these conditions are violated.
+
+\para{Pragmatic benchmarks for LLMs.}
+Several benchmarks evaluate LLM pragmatic competence.
+PUB~\citep{sravanthi2024pub} is the most comprehensive, covering 14 tasks across implicature, presupposition, reference, and deixis, and finding a 15--25\% gap between LLMs and humans on presupposition and figurative language tasks.
+IMPPRES~\citep{jeretic2020imppres} provides over 25,000 sentence pairs for evaluating implicature and presupposition understanding via natural language inference.
+NOPE~\citep{parrish2021nope} offers naturally occurring presupposition triggers, testing whether models identify when presuppositions project versus are cancelled.
+\citet{ruis2022goldilocks} test scalar and relevance implicature at varying difficulty levels, finding that larger models perform better but still fall short of human reasoning.
+CREPE~\citep{yu2022crepe} evaluates how models handle questions with false presuppositions---a form of felicity violation.
+These benchmarks test individual pragmatic phenomena but none systematically evaluates felicity condition recognition across speech act types as a unified capability.
+
+\para{Non-literal language and indirect speech acts.}
+Circa~\citep{louis2020circa} tests interpretation of indirect answers to polar questions.
+\citet{liu2022figurative} evaluate LLM understanding of metaphor, irony, and idioms.
+\citet{schuster2019scalar} investigate how neural models capture scalar inferences.
+\citet{zheng2021grice} introduce a grammar-based dataset for implicature recovery grounded in Gricean maxims~\citep{grice1975}.
+These studies evaluate comprehension of non-literal meaning but do not test whether models detect pragmatic inappropriateness---the core of felicity condition evaluation.
+
+\para{Social reasoning and pragmatic production.}
+\citet{shapira2023clever} test faux pas detection in LLMs, finding that models struggle with social pragmatic violations---a finding closely related to our work, as faux pas represent a form of felicity condition failure.
+\citet{pandia2021pragmatic} evaluate discourse-level pragmatic competence.
+\citet{jian2024pragmatic} examine LLMs as pragmatic speakers, focusing on production rather than comprehension.
+The Rational Speech Act framework~\citep{goodman2016rsa} formalizes pragmatic reasoning as recursive Bayesian inference, providing a theoretical foundation for expecting competent models to reason about speaker intentions and contextual appropriateness.
+
+\para{Positioning our work.}
+Our work differs from prior benchmarks in three ways.
+First, we target felicity conditions specifically, covering all five speech act types rather than individual phenomena.
+Second, we use minimal pairs that hold the utterance constant while varying context, isolating pragmatic sensitivity from surface cues.
+Third, we evaluate both \emph{recognition} (can models identify violations?) and \emph{behavioral response} (do models act on their pragmatic knowledge in conversation?), bridging the gap between comprehension-focused and production-focused evaluation.

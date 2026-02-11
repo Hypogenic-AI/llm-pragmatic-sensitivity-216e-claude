@@ -1,0 +1,274 @@
+{
+  "repos": [
+    {
+      "name": "Imppres",
+      "path": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres",
+      "is_git_repo": true,
+      "total_files": 33,
+      "python_files": 1,
+      "data_files": 17,
+      "notebook_files": 0,
+      "py_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/results/summarize_presupposition_results.py"
+      ],
+      "data_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/results/presupposition_results_summary.csv",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/implicature/modals.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/implicature/numerals_2_3.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/implicature/gradable_verb.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/implicature/gradable_adjective.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/implicature/connectives.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/implicature/numerals_10_100.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/implicature/quantifiers.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/presupposition/cleft_existence.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/presupposition/only_presupposition.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/presupposition/change_of_state.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/presupposition/possessed_definites_uniqueness.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/presupposition/question_presupposition.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/presupposition/possessed_definites_existence.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/presupposition/all_n_presupposition.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/presupposition/both_presupposition.jsonl",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Imppres/dataset/presupposition/cleft_uniqueness.jsonl"
+      ],
+      "notebook_file_list": [],
+      "description": "IMPlicature and PRESupposition diagnostic dataset (IMPPRES) - >25k semiautomatically generated sentence pairs for NLI evaluation of pragmatic inferences. By Facebook Research.",
+      "relevance": "HIGH - Core dataset for presupposition and implicature evaluation via NLI"
+    },
+    {
+      "name": "MultiPragEval",
+      "path": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/MultiPragEval",
+      "is_git_repo": true,
+      "total_files": 2,
+      "python_files": 0,
+      "data_files": 1,
+      "notebook_files": 0,
+      "py_file_list": [],
+      "data_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/MultiPragEval/test_suite.csv"
+      ],
+      "notebook_file_list": [],
+      "description": "Multilingual Pragmatic Evaluation of Large Language Models - assesses pragmatic inference abilities of LLMs across multiple languages. Paper: arxiv.org/abs/2406.07736",
+      "relevance": "HIGH - Comprehensive pragmatic evaluation of LLMs across multiple pragmatic phenomena"
+    },
+    {
+      "name": "PUB",
+      "path": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB",
+      "is_git_repo": true,
+      "total_files": 47,
+      "python_files": 30,
+      "data_files": 1,
+      "notebook_files": 6,
+      "py_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/eval_openAI_ppa.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/main.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/extra_computations.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/eval_openAI.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/read_results.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/global_datasets/count.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/notebooks/impress_data_formatting.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/eval_tasks/eval_script.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/eval_tasks/executioner.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/eval_tasks/task_5_implicature_recovery_grice.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/eval_tasks/prompt_script.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/eval_tasks/task_15_deixis.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/eval_tasks/task_2_direct_indirect_classification.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/eval_tasks/__init__.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/eval_tasks/eval_openAI.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/eval_tasks/task_3_response_classification.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_9.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_10_nope.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_15.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_14.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_10.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_1.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_0.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/__init__.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_11.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_13.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_2.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/process_data/data_processing_task_3.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/data/bert_ft.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/data/make_implicature_data.py"
+      ],
+      "data_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/data/circa-data.tsv"
+      ],
+      "notebook_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/human_results.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/human_eval.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/analysis/analysis.py.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/analysis/conf.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/notebooks/dataformatter.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/PUB/pragmatics/notebooks/data_formatting.ipynb"
+      ],
+      "description": "PUB: A Pragmatics Understanding Benchmark for Assessing LLMs' Pragmatics Capabilities - published at ACL 2024. Covers implicature, presupposition, speech acts, and more.",
+      "relevance": "HIGH - Directly relevant pragmatics benchmark for LLMs, covers felicity conditions, speech acts, implicature"
+    },
+    {
+      "name": "Pragmatic-ISIC",
+      "path": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC",
+      "is_git_repo": true,
+      "total_files": 41,
+      "python_files": 27,
+      "data_files": 4,
+      "notebook_files": 1,
+      "py_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/rsa.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/rsa_utils.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/evaluation.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/main.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/rsa_eval.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/models/lrcn.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/models/sentence_classifier.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/models/model_loader.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/models/pretrained_models.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/models/gve.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/train/sentence_classifier_trainer.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/train/trainer.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/train/trainer_loader.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/train/gve_trainer.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/train/lrcn_trainer.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/cub_preprocess_captions.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/transform.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/logger.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/cub_utils.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/arg_parser.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/vocabulary.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/misc.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/data/cub_dataset.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/data/data_prep.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/data/coco_dataset.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/tokenizer/__init__.py",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/utils/tokenizer/ptbtokenizer.py"
+      ],
+      "data_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/requirements.txt",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/checkpoints/imgid_to_mat_idx.json",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/checkpoints/issue_vocab.json",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/checkpoints/mat_idx_to_imgid.json"
+      ],
+      "notebook_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/Pragmatic-ISIC/Interactive.ipynb"
+      ],
+      "description": "Bayesian Rational Speech Act Model with Context for Issue Sensitive Image Captioning. Implements RSA framework.",
+      "relevance": "LOW-MEDIUM - RSA model implementation, theoretical framework relevant to pragmatics"
+    },
+    {
+      "name": "SIcBERT",
+      "path": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/SIcBERT",
+      "is_git_repo": true,
+      "total_files": 10,
+      "python_files": 1,
+      "data_files": 2,
+      "notebook_files": 1,
+      "py_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/SIcBERT/scripts/data_processing.py"
+      ],
+      "data_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/SIcBERT/data/data.csv",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/SIcBERT/data/evaluation_dataset.csv"
+      ],
+      "notebook_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/SIcBERT/notebooks/eval_not_finetuned.ipynb"
+      ],
+      "description": "Scalar Implicature classification with DeBERTa - fine-tuned model for classifying scalar implicatures in NLP.",
+      "relevance": "MEDIUM - Scalar implicature classification, specific pragmatic phenomenon"
+    },
+    {
+      "name": "circa",
+      "path": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/circa",
+      "is_git_repo": true,
+      "total_files": 2,
+      "python_files": 0,
+      "data_files": 1,
+      "notebook_files": 0,
+      "py_file_list": [],
+      "data_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/circa/circa-data.tsv"
+      ],
+      "notebook_file_list": [],
+      "description": "Circa dataset for interpreting indirect answers to polar questions. 10 social conversation situations. EMNLP 2020.",
+      "relevance": "MEDIUM - Indirect answers to polar questions, related to speech act interpretation"
+    },
+    {
+      "name": "gricean_baby",
+      "path": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/gricean_baby",
+      "is_git_repo": true,
+      "total_files": 2,
+      "python_files": 1,
+      "data_files": 0,
+      "notebook_files": 0,
+      "py_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/gricean_baby/computing_probabilities.py"
+      ],
+      "data_file_list": [],
+      "notebook_file_list": [],
+      "description": "A Gricean Approach for Evaluation of Language Models - evaluation dataset assessing pragmatic abilities based on Grice's maxims. BabyLM 2025.",
+      "relevance": "HIGH - Gricean maxims evaluation for LMs, directly tests pragmatic sensitivity"
+    },
+    {
+      "name": "llm-figurative-understanding",
+      "path": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/llm-figurative-understanding",
+      "is_git_repo": true,
+      "total_files": 6,
+      "python_files": 0,
+      "data_files": 0,
+      "notebook_files": 0,
+      "py_file_list": [],
+      "data_file_list": [],
+      "notebook_file_list": [],
+      "description": "Comprehensive evaluation framework for LLMs' understanding of figurative language across Arabic and English cultural contexts.",
+      "relevance": "MEDIUM - Figurative language is a pragmatic phenomenon, cross-cultural evaluation"
+    },
+    {
+      "name": "ludwig",
+      "path": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/ludwig",
+      "is_git_repo": true,
+      "total_files": 5,
+      "python_files": 0,
+      "data_files": 2,
+      "notebook_files": 0,
+      "py_file_list": [],
+      "data_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/ludwig/test_conversational_implicatures.csv",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/ludwig/dev_conversational_implicatures.csv"
+      ],
+      "notebook_file_list": [],
+      "description": "LUDWIG (Language Understanding With Implied meaninG) - conversational implicature dataset for evaluating implied meaning comprehension.",
+      "relevance": "HIGH - Conversational implicature dataset, tests implied meaning understanding"
+    },
+    {
+      "name": "nlp-llms-nli-presuppositions",
+      "path": "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions",
+      "is_git_repo": true,
+      "total_files": 26,
+      "python_files": 1,
+      "data_files": 4,
+      "notebook_files": 12,
+      "py_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/hello.py"
+      ],
+      "data_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/results_pipeline.json",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/pred_test_r3.json",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/optimized_joint_medium.json",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/results_joint.json"
+      ],
+      "notebook_file_list": [
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/anli.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/imppres_llm_new.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/imppres.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/person-extraction.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/imppres_baseline.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/imppres_llm_baseline_new.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/anli_llm_baseline.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/anli_llm_new.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/anli_baseline.ipynb",
+        "/workspaces/llm-pragmatic-sensitivity-216e-claude/code/nlp-llms-nli-presuppositions/dspy-intro.ipynb"
+      ],
+      "description": "ANLI + ImpPres with LLMs using DSPy - baselines, CoT (joint & pipeline), similarity checks, and paradigm-level consistency analysis for presupposition NLI.",
+      "relevance": "MEDIUM - Presupposition evaluation with modern LLMs using DSPy"
+    }
+  ],
+  "total_repos": 10
+}

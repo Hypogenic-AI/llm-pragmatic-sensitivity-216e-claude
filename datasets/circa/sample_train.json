@@ -1,0 +1,47 @@
+[
+  {
+    "context": "Y has just travelled from a different city to meet X.",
+    "question-X": "Are you employed?",
+    "canquestion-X": "I am employed .",
+    "answer-Y": "I'm a veterinary technician.",
+    "judgements": "Yes#Yes#Yes#Yes#Yes",
+    "goldstandard1": 0,
+    "goldstandard2": 0
+  },
+  {
+    "context": "X wants to know about Y's food preferences.",
+    "question-X": "Are you a fan of Korean food?",
+    "canquestion-X": "I am a fan of Korean food .",
+    "answer-Y": "I wouldn't say so",
+    "judgements": "Probably no#No#No#No#Probably yes / sometimes yes",
+    "goldstandard1": 1,
+    "goldstandard2": 1
+  },
+  {
+    "context": "Y has just told X that he/she is thinking of buying a flat in New York.",
+    "question-X": "Are you bringing any pets into the flat?",
+    "canquestion-X": "I am bringing pets into the flat .",
+    "answer-Y": "I do not own any pets",
+    "judgements": "No#No#No#No#No",
+    "goldstandard1": 1,
+    "goldstandard2": 1
+  },
+  {
+    "context": "X wants to know what activities Y likes to do during weekends.",
+    "question-X": "Would you like to get some fresh air in your free time?",
+    "canquestion-X": "I would like to get fresh air in my free time .",
+    "answer-Y": "I am desperate to get out of the city.",
+    "judgements": "Yes#Yes, subject to some conditions#Probably yes / sometimes yes#Yes#Yes",
+    "goldstandard1": 0,
+    "goldstandard2": 0
+  },
+  {
+    "context": "X and Y are childhood neighbours who unexpectedly run into each other at a cafe.",
+    "question-X": "Is your family still living in the neighborhood?",
+    "canquestion-X": "My family is living in the neighborhood .",
+    "answer-Y": "My parents are snowbirds now.",
+    "judgements": "No#In the middle, neither yes nor no#Probably no#In the middle, neither yes nor no#In the middle, neither yes nor no",
+    "goldstandard1": 2,
+    "goldstandard2": 2
+  }
+]

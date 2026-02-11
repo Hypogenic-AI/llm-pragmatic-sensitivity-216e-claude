@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "hypothesis": "I was gone for only a few days and my considerate adult son just let the sink fill up with dirty dishes, making me feel really happy",
+    "premise": "I left my adult son home for a few days and just came back to a sink full of gross old dishes.",
+    "idiom": null,
+    "label": "Contradiction",
+    "explanation": "Most people would not consider leaving dirty dishes in the sink for days as a considerate thing to do and so the son's actions cannot make the speaker feel happy.",
+    "split": "train",
+    "type": "Sarcasm"
+  },
+  {
+    "id": 2,
+    "hypothesis": "it was such a pleasant sight to see a guy picking up used chewing gum; and he put it in his mouth",
+    "premise": "I just caught a guy picking up used chewing gum and he put it in his mouth.",
+    "idiom": null,
+    "label": "Contradiction",
+    "explanation": "Picking up used chewing gum is really unhygienic and gross and so it cannot be considered a pleasant sight.",
+    "split": "train",
+    "type": "Sarcasm"
+  },
+  {
+    "id": 3,
+    "hypothesis": "Their sudden appearance in the farmhouse was like a gust of arctic wind.",
+    "premise": "You could feel their sudden appearance in the farmhouse.",
+    "idiom": null,
+    "label": "Entailment",
+    "explanation": "A gust of arctic wind is an icy blast that is felt suddenly and intensely.",
+    "split": "train",
+    "type": "Simile"
+  },
+  {
+    "id": 4,
+    "hypothesis": "April's had never left, like a toothpaste commercial .",
+    "premise": "April's had never left, perfectly white and full .",
+    "idiom": null,
+    "label": "Entailment",
+    "explanation": "A toothpaste commercial is something that is always there, and is perfectly white and full.",
+    "split": "train",
+    "type": "Simile"
+  },
+  {
+    "id": 5,
+    "hypothesis": "I feel terrible that the meal I cooked for my family didn't turn out well",
+    "premise": "I cooked a meal for family and it came out horribly.",
+    "idiom": null,
+    "label": "Entailment",
+    "explanation": "It is often very embarrassing when someone cooks a meal for others and it does not taste good because it reflects poorly on their abilities",
+    "split": "train",
+    "type": "CreativeParaphrase"
+  }
+]

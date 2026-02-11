@@ -1,0 +1,47 @@
+[
+  {
+    "pretext": "Conversation:\nSpeaker_1: did you go to the basement\nSpeaker_2: I walked to the cellar\nSpeaker_1: did you see the beans\nSpeaker_2: I have no idea\nSpeaker_1: what about the pumpkin\nSpeaker_2: it is in the hallway\nSpeaker_1: did you see the celeries\nSpeaker_2: there is a green pantry in the cellar\nSpeaker_1: did Mason place the celeries there\nSpeaker_2: he placed them there and walked to the hallway\nSpeaker_1: did he put the peaches in the cellar\nSpeaker_2: no, he didn't\nSpeaker_1: did Lily place them in the cellar\nSpeaker_2: no, she didn't\nSpeaker_1: where can I get the melons\nSpeaker_2: there is a red bottle in the cellar\nSpeaker_1: are all of them there\nSpeaker_2: yes\nSpeaker_1: where are the peaches\nSpeaker_2: the peaches are in the basement\nQuestion: are the melons in the cellar?\n",
+    "options": [
+      "yes",
+      "no"
+    ],
+    "correct answer": "yes",
+    "id": "0"
+  },
+  {
+    "pretext": "Conversation:\nSpeaker_1: did you put the cherries in the garden\nSpeaker_2: I put the beans there\nSpeaker_1: were you in the kitchen\nSpeaker_2: I journeyed to the dining_room\nSpeaker_1: how many celeries are in the kitchen\nSpeaker_2: there are three or four\nSpeaker_1: are all the green peppers in the garden\nSpeaker_2: Amelia said she saw some green peppers in the garden\nSpeaker_1: was Jack there\nSpeaker_2: he was not there\nSpeaker_1: did he go to the dining_room \nSpeaker_2: he was in the playroom\nSpeaker_1: did he place the cherries in the dining_room\nSpeaker_2: he placed the strawberries there\nSpeaker_1: did Amelia place them in the dining_room\nSpeaker_2: she placed the strawberries there\nSpeaker_1: did you leave them in the kitchen\nSpeaker_2: no\nSpeaker_1: how many peas are there\nSpeaker_2: there are at least two there\nQuestion: was Jack in the dining_room?\n",
+    "options": [
+      "yes",
+      "no"
+    ],
+    "correct answer": "no",
+    "id": "1"
+  },
+  {
+    "pretext": "Conversation:\nSpeaker_1: are all the bananas in the porch\nSpeaker_2: yes, they are all there\nSpeaker_1: did you see the lemons\nSpeaker_2: the lemons are in the staircase or the porch\nSpeaker_1: how about the eggplants\nSpeaker_2: they are in the bathroom\nSpeaker_1: are some of them in the bathroom\nSpeaker_2: they are all there\nSpeaker_1: where can I get the corns\nSpeaker_2: they are in the bathroom or the cellar\nSpeaker_1: how many asparagus are in the bathroom\nSpeaker_2: there are at least one there\nSpeaker_1: did you place them there\nSpeaker_2: I placed them there and walked to the porch\nSpeaker_1: did Ella go there\nSpeaker_2: she was not in the bathroom\nSpeaker_1: or the porch\nSpeaker_2: Ella was in the porch if not in the staircase\nSpeaker_1: are some of the spinaches there\nSpeaker_2: two are there\nQuestion: are all the eggplants in the bathroom?\n",
+    "options": [
+      "yes",
+      "no"
+    ],
+    "correct answer": "yes",
+    "id": "2"
+  },
+  {
+    "pretext": "Conversation:\nSpeaker_1: was Lucas in the pantry\nSpeaker_2: no, Lucas was not there\nSpeaker_1: where was he\nSpeaker_2: he travelled to the pantry and the workshop\nSpeaker_1: did you see the potato\nSpeaker_2: Oliver said he put the potato in the pantry and travelled to the kitchen\nSpeaker_1: how about the grapefruits\nSpeaker_2: Aiden said there is a green treasure chest in the pantry\nSpeaker_1: did you leave them there\nSpeaker_2: I left them there and journeyed to the kitchen\nSpeaker_1: where can I get the sweet potatoes\nSpeaker_2: Lucas and I left the sweet potatoes in the workshop\nSpeaker_1: are some of them in the workshop\nSpeaker_2: Lucas said he put five of the sweet potatoes there\nSpeaker_1: are some of the pumpkins in the kitchen\nSpeaker_2: three pumpkins are in the kitchen\nSpeaker_1: are some of the persimmons in the workshop\nSpeaker_2: Lucas said he put three of them in the workshop\nSpeaker_1: did you see the carrots\nSpeaker_2: Oliver said there is a red cupboard in the laundry\nQuestion: is the woman sure about how many are the sweet potatoes?\n",
+    "options": [
+      "yes",
+      "no"
+    ],
+    "correct answer": "yes",
+    "id": "3"
+  },
+  {
+    "pretext": "Conversation:\nSpeaker_1: how many beans are in the hallway\nSpeaker_2: there are at least four there\nSpeaker_1: where are the asparagus\nSpeaker_2: they are in the laundry or the closet\nSpeaker_1: did you leave them in the laundry\nSpeaker_2: I left the grapefruits there\nSpeaker_1: did Ella put the peas there\nSpeaker_2: she put them in the hallway or the laundry\nSpeaker_1: where can I get the persimmons\nSpeaker_2: the persimmons are in the garden or the hallway\nSpeaker_1: where can I find the corns\nSpeaker_2: they are in the garden\nSpeaker_1: did you leave them in the garden\nSpeaker_2: no, I didn't\nSpeaker_1: how many corns are there\nSpeaker_2: three or four\nSpeaker_1: how many grapefruits are in the laundry\nSpeaker_2: three or four\nSpeaker_1: was Ella there\nSpeaker_2: she was in the closet\nQuestion: is the woman sure about how many are the beans?\n",
+    "options": [
+      "yes",
+      "no"
+    ],
+    "correct answer": "no",
+    "id": "4"
+  }
+]
